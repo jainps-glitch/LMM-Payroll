@@ -3,23 +3,40 @@
 <link rel="manifest" href="manifest.json">
 <title>Anil Plastics — Payroll</title>
 <style>
-:root{--bg:#fafaf8;--fg:#1c1c1a;--mut:#6b6b66;--card:#fff;--bd:#e3e2dc;--ac:#1f6f5c;--on:#fff;--bad:#b3261e;--wn:#9a6700;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--fg:#eeeee9;--mut:#9a9a93;--card:#1f1f1d;--bd:#34342f;--ac:#4fb59b;--on:#0b0b0a;--bad:#ff8a80;--wn:#e3b341;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141413;--fg:#eeeee9;--mut:#9a9a93;--card:#1f1f1d;--bd:#34342f;--ac:#4fb59b;--on:#0b0b0a;--bad:#ff8a80;--wn:#e3b341;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{padding:12px 12px 96px;max-width:560px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:12px;max-width:560px;margin:auto}h1,h2{margin:0;font-size:20px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}label{display:block;color:var(--mut);font-size:13px;margin:8px 0}
-input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);margin-top:4px}
-.b{width:100%;min-height:52px;margin:8px 0 0;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:600 16px inherit;font-family:inherit}.b.s{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.sm{width:auto;min-height:36px;padding:0 10px}
-.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;min-height:48px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);font:inherit}.seg .on{background:var(--ac);color:var(--on);border-color:var(--ac)}.seg .on.A{background:var(--bad);border-color:var(--bad)}.seg .on.L{background:var(--wn);border-color:var(--wn)}
-.row{display:flex;gap:8px}.row>*{flex:1}.row .b{margin-top:4px;flex:0 0 auto;width:auto;padding:0 14px}.note{color:var(--mut)}.big{font-size:22px;font-weight:700;margin:8px 0}.bad{color:var(--bad)}.wn{color:var(--wn)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}nav button{flex:1;min-height:60px;border:0;background:none;color:var(--mut);font:inherit;font-size:13px}nav .on{color:var(--ac);font-weight:700}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}.g td,.g th{border-bottom:1px solid var(--bd);padding:6px;text-align:left;font-size:13px;white-space:nowrap}.su{background:var(--bd)}.rv{opacity:.5;text-decoration:line-through}
-.kv{display:flex;justify-content:space-between;padding:3px 0;align-items:center}.lg{max-width:360px;margin:10vh auto;padding:16px}.sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.stat-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}.stat-val{font-size:18px;font-weight:700;margin-top:4px}
+:root{--bg:#f4f5f2;--fg:#181917;--mut:#62655e;--card:#ffffff;--bd:#e2e4dd;--ac:#1f6f5c;--ac-soft:#e8f2ef;--on:#ffffff;--bad:#b3261e;--bad-soft:#fdecea;--wn:#9a6700;--wn-soft:#fef6e0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121312;--fg:#eeeee9;--mut:#989b93;--card:#1c1e1c;--bd:#2e312d;--ac:#4fb59b;--ac-soft:#192e29;--on:#0b0b0a;--bad:#ff8a80;--bad-soft:#381c1a;--wn:#e3b341;--wn-soft:#332911;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121312;--fg:#eeeee9;--mut:#989b93;--card:#1c1e1c;--bd:#2e312d;--ac:#4fb59b;--ac-soft:#192e29;--on:#0b0b0a;--bad:#ff8a80;--bad-soft:#381c1a;--wn:#e3b341;--wn-soft:#332911;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+main{padding:12px 14px 104px;max-width:680px;margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:680px;margin:auto}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.01em}h2{margin:0 0 8px;font-size:17px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.card.tap{cursor:pointer;transition:transform .08s,border-color .15s}.card.tap:active{transform:scale(0.99);border-color:var(--ac)}
+label{display:block;color:var(--mut);font-size:13px;font-weight:500;margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:46px;font:inherit;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);margin-top:4px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.b{width:100%;min-height:50px;margin:10px 0 0;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:600 15px inherit;cursor:pointer}
+.b.s{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+.sm{width:auto;min-height:36px;padding:0 12px;font-size:13px;margin:0}
+.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;min-height:46px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:500 14px inherit;cursor:pointer}
+.seg .on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}.seg .on.A{background:var(--bad);border-color:var(--bad)}.seg .on.L{background:var(--wn);border-color:var(--wn)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .b{margin-top:0;flex:0 0 auto;width:auto;padding:0 14px}
+.note{color:var(--mut);font-size:13px}.big{font-size:22px;font-weight:700;margin:6px 0}.bad{color:var(--bad)}.wn{color:var(--wn)}.ac{color:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;min-height:60px;border:0;background:none;color:var(--mut);font:500 13px inherit;cursor:pointer}nav .on{color:var(--ac);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}.g td,.g th{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left;font-size:13px;white-space:nowrap}.g th{color:var(--mut);font-weight:600;background:var(--bg)}.su{background:var(--bd)}.rv{opacity:.5;text-decoration:line-through}
+.kv{display:flex;justify-content:space-between;padding:4px 0;align-items:center;gap:8px}.lg{max-width:380px;margin:8vh auto;padding:16px}
+.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;padding:16px 16px 40px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.sheet-inner{max-width:640px;margin:auto}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.stat-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}.stat-val{font-size:18px;font-weight:700;margin-top:4px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.pill-ok{background:var(--ac-soft);color:var(--ac)}.pill-bad{background:var(--bad-soft);color:var(--bad)}.pill-wn{background:var(--wn-soft);color:var(--wn)}
 .tag{display:inline-block;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:600;text-transform:uppercase}.tag-admin{background:var(--ac);color:var(--on)}.tag-staff{background:var(--bd);color:var(--fg)}
-.ded-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px;margin:8px 0}
-.ded-box input{min-height:38px;padding:6px 8px;width:120px;margin-top:0;text-align:right;font-weight:600}
+.sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--mut);margin:14px 0 6px}
+.hero-pay{background:var(--ac-soft);border:1px solid var(--ac);border-radius:14px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
+.ded-box{background:var(--wn-soft);border:1px solid var(--wn);border-radius:12px;padding:12px;margin:10px 0}
+.ded-box input{min-height:42px;padding:6px 10px;width:130px;margin-top:0;text-align:right;font-weight:700;background:var(--card)}
+.entry-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}.entry-row:last-child{border-bottom:0}
 @media print{.np,nav,header,main{display:none!important}.sheet{position:static;background:#fff;color:#000}}
 </style></head><body><div id="app"></div>
 <script>
@@ -29,16 +46,19 @@ const DEFAULT_API_URL = "";
 /* ===== Translations ===== */
 const LN={en:'English',hi:'हिन्दी'};
 const T={
-en:{app:'Anil Plastics Payroll',admin:'Admin',staff:'Staff',pin:'PIN',login:'Log in',logout:'Log out',wrong:'Wrong PIN',att:'Attendance',payroll:'Payroll',adv:'Advances',emps:'Employees',pm:'Payments',settings:'Settings',pres:'Present',half:'Half-day',abs:'Absent',late:'Late (>11:30)',lP:'P',lH:'H',lA:'A',grid:'Monthly grid',list:'Daily list',sunday:'Sunday: paid weekly off. Marking Present gives 1 extra day.',locked:'This date or month is locked.',noemp:'No employees for this date.',date:'Date',name:'Name',phone:'Phone',join:'Joining date',exit:'Exit date (optional)',salEff:'Salary effective from',salary:'Monthly salary',status:'Status',active:'Active',inactive:'Inactive',add:'Add',save:'Save',cancel:'Cancel',req:'Please fill the required fields.',amount:'Amount',note:'Note',mode:'Mode',cash:'Cash',bank:'Bank',upi:'UPI',type:'Type',ty_salary:'Salary',ty_part:'Part-payment',ty_adv:'Advance',ty_other:'Other',forMonth:'For month',saved:'Saved',recent:'Recent payments',balance:'Outstanding balance',monthlyDed:'Monthly deduction',onetime:'One-time deduction',k_adv:'Advance',k_open:'Opening balance',k_ded:'Deduction',k_dch:'Deduction changed',k_one:'One-time set',k_rev:'Reversal',days:'Weekday days earned',paidSun:'Paid Sundays',sunWork:'Sunday worked',rate:'Per-day rate',gross:'Gross',bonus:'Overtime / Extras',ded:'Advance deduction',paid:'Salary already paid',net:'Net payable',overdue:'Overdue by {0} days',dueIn:'Due in {0} days',dueOn:'Due {0}',settled:'Settled',finalize:'Finalize month',finalized:'Finalized',reopen:'Reopen month',confirmFin:'Lock this month and post advance deductions?',payslip:'Payslip',summary:'Monthly summary',print:'Print / PDF',excel:'Download Excel (.xls)',total:'Total',flag:'Deduction exceeds net salary',lim:'Staff can edit last N days',div:'Per-day divisor',d_cal:'Calendar days',d_30:'30 days',d_work:'Working days (no Sundays)',pinA:'Admin PIN',pinS:'Staff PIN',backup:'Copy backup',restore:'Restore from pasted backup',copied:'Backup copied',restored:'Restored',close:'Close',lang:'Language',ledger:'Ledger',balCol:'Balance',reverse:'Reverse',confirmRev:'Reverse this entry?',month:'Month',days_n:'Days',ok:'OK',neterr:'Cannot reach the server. Check internet or Server URL.',nosave:'Warning: data could not be saved! Take a backup.',cb:'Cash book',from:'From',to:'To',out:'Total paid out',inn:'Total received back',netOut:'Net paid out',nomode:'Mode not recorded',noTx:'No transactions',k_advrev:'Advance reversal',
-import_btn:'+ Import CSV',import_title:'Import Employees',import_help:'Format per line: Name, Monthly Salary, Joining Date (YYYY-MM-DD), Phone (optional)',import_paste:'Paste CSV or Excel rows here:',import_or:'or choose a CSV file:',import_run:'Import Now',import_done:'Imported {0} new, skipped {1} duplicates.',dash:'Activity Dashboard',all:'All',by:'By',action:'Action',att_today:'Today Attended',total_emp:'Active Employees',unmarked:'Unmarked',cash_adv_only:'Staff can record advances only via Cash.',mark_all_p:'Mark All Present',mark_all_done:'All active employees marked Present for this day.',no_adv_emps:'No employees with outstanding advance balance.',api_url:'Google Apps Script Web App URL',save_url:'Connect Server',change_url:'Change Server URL',dup_emp:'An employee with this name or phone already exists.',ot_add:'+ Overtime / Extra',ot_title:'Overtime / Extras',shift_info:'Shift: 11:00 AM – 8:30 PM (30m grace; Late does not deduct half-day)',adv_bal_short:'Advance Bal',ded_this_mo:'Deduct from Advance',rem_adv:'Remaining Advance'},
-hi:{app:'अनिल प्लास्टिक्स वेतन',admin:'एडमिन',staff:'स्टाफ',pin:'पिन',login:'लॉग इन',logout:'लॉग आउट',wrong:'गलत पिन',att:'उपस्थिति',payroll:'पेरोल',adv:'अग्रिम',emps:'कर्मचारी',pm:'भुगतान',settings:'सेटिंग्स',pres:'उपस्थित',half:'आधा दिन',abs:'अनुपस्थित',late:'देर (>11:30)',lP:'उ',lH:'आ',lA:'अ',grid:'मासिक ग्रिड',list:'दैनिक सूची',sunday:'रविवार: सवेतन अवकाश। उपस्थित करने पर 1 अतिरिक्त दिन मिलेगा।',locked:'यह तारीख या माह लॉक है।',noemp:'इस तारीख के लिए कोई कर्मचारी नहीं।',date:'तारीख',name:'नाम',phone:'फ़ोन',join:'नियुक्ति तिथि',exit:'छोड़ने की तिथि (वैकल्पिक)',salEff:'वेतन प्रभावी तिथि',salary:'मासिक वेतन',status:'स्थिति',active:'सक्रिय',inactive:'निष्क्रिय',add:'जोड़ें',save:'सहेजें',cancel:'रद्द करें',req:'कृपया आवश्यक जानकारी भरें।',amount:'राशि',note:'टिप्पणी',mode:'माध्यम',cash:'नकद',bank:'बैंक',upi:'यूपीआई',type:'प्रकार',ty_salary:'वेतन',ty_part:'आंशिक भुगतान',ty_adv:'अग्रिम',ty_other:'अन्य',forMonth:'किस माह के लिए',saved:'सहेजा गया',recent:'हाल के भुगतान',balance:'बकाया शेष',monthlyDed:'मासिक कटौती',onetime:'एकमुश्त कटौती',k_adv:'अग्रिम',k_open:'प्रारंभिक शेष',k_ded:'कटौती',k_dch:'कटौती बदली',k_one:'एकमुश्त तय',k_rev:'उलट प्रविष्टि',days:'कार्यदिवस अर्जित',paidSun:'सवेतन रविवार',sunWork:'रविवार कार्य',rate:'प्रतिदिन दर',gross:'कुल वेतन',bonus:'ओवरटाइम / अतिरिक्त',ded:'अग्रिम कटौती',paid:'पहले दिया गया वेतन',net:'देय राशि',overdue:'{0} दिन विलंब',dueIn:'{0} दिन में देय',dueOn:'देय तिथि {0}',settled:'चुकता',finalize:'माह अंतिम करें',finalized:'अंतिम किया गया',reopen:'माह फिर खोलें',confirmFin:'माह लॉक करें और अग्रिम कटौती दर्ज करें?',payslip:'वेतन पर्ची',summary:'मासिक सारांश',print:'प्रिंट / पीडीएफ',excel:'एक्सेल डाउनलोड (.xls)',total:'कुल',flag:'कटौती शुद्ध वेतन से अधिक है',lim:'स्टाफ पिछले N दिन बदल सकता है',div:'प्रतिदिन भाजक',d_cal:'कैलेंडर दिन',d_30:'30 दिन',d_work:'कार्य दिवस (रविवार छोड़कर)',pinA:'एडमिन पिन',pinS:'स्टाफ पिन',backup:'बैकअप कॉपी करें',restore:'चिपकाए बैकअप से बहाल करें',copied:'बैकअप कॉपी हुआ',restored:'बहाल हुआ',close:'बंद करें',lang:'भाषा',ledger:'खाता',balCol:'शेष',reverse:'उलटें',confirmRev:'यह प्रविष्टि उलटें?',month:'माह',days_n:'दिन',ok:'ठीक है',neterr:'सर्वर से संपर्क नहीं हो पा रहा। इंटरनेट या सर्वर URL जाँचें।',nosave:'चेतावनी: डेटा सहेजा नहीं जा सका! बैकअप लें।',cb:'कैश बुक',from:'से',to:'तक',out:'कुल निकासी',inn:'कुल वापसी',netOut:'शुद्ध निकासी',nomode:'माध्यम दर्ज नहीं',noTx:'कोई लेन-देन नहीं',k_advrev:'अग्रिम उलट',
-import_btn:'+ सीएसवी आयात करें',import_title:'कर्मचारी सूची आयात करें',import_help:'प्रति पंक्ति प्रारूप: नाम, मासिक वेतन, नियुक्ति तिथि (YYYY-MM-DD), फोन (वैकल्पिक)',import_paste:'यहाँ CSV या Excel पंक्तियाँ चिपकाएँ:',import_or:'या CSV फ़ाइल चुनें:',import_run:'अभी आयात करें',import_done:'{0} नए आयात किए गए, {1} डुप्लिकेट छोड़े गए।',dash:'गतिविधि डैशबोर्ड',all:'सभी',by:'द्वारा',action:'गतिविधि',att_today:'आज उपस्थिति',total_emp:'सक्रिय कर्मचारी',unmarked:'अचिह्नित',cash_adv_only:'स्टाफ केवल नकद में अग्रिम दर्ज कर सकता है।',mark_all_p:'सभी को उपस्थित दर्ज करें',mark_all_done:'इस दिन सभी सक्रिय कर्मचारियों को उपस्थित दर्ज कर दिया गया है।',no_adv_emps:'किसी कर्मचारी का अग्रिम बकाया नहीं है।',api_url:'Google Apps Script Web App URL',save_url:'सर्वर जोड़ें',change_url:'सर्वर URL बदलें',dup_emp:'इस नाम या फ़ोन वाला कर्मचारी पहले से मौजूद है।',ot_add:'+ ओवरटाइम / अतिरिक्त',ot_title:'ओवरटाइम / अतिरिक्त',shift_info:'समय: सुबह 11:00 – रात 8:30 (30 मिनट छूट; देर से आने पर आधा दिन नहीं कटता)',adv_bal_short:'अग्रिम शेष',ded_this_mo:'अग्रिम से कटौती',rem_adv:'शेष अग्रिम'}};
+en:{app:'Anil Plastics Payroll',admin:'Admin',staff:'Staff',pin:'PIN',login:'Log in',logout:'Log out',wrong:'Wrong PIN',att:'Attendance',payroll:'Payroll',adv:'Advances',emps:'Employees',pm:'Payments',settings:'Settings',pres:'Present',half:'Half-day',abs:'Absent',late:'Late (>11:30)',lP:'P',lH:'H',lA:'A',grid:'Monthly grid',list:'Daily list',sunday:'Sunday: paid weekly off. Marking Present gives 1 extra day.',locked:'This date or month is locked.',noemp:'No employees for this date.',date:'Date',name:'Name',phone:'Phone',join:'Joining date',exit:'Exit date (optional)',salEff:'Salary effective from',salary:'Monthly salary',status:'Status',active:'Active',inactive:'Inactive',add:'Add Employee',save:'Save',cancel:'Cancel',req:'Please fill the required fields.',amount:'Amount',note:'Note',mode:'Mode',cash:'Cash',bank:'Bank',upi:'UPI',type:'Type',ty_salary:'Salary',ty_part:'Part-payment',ty_adv:'Advance',ty_other:'Other',forMonth:'For month',saved:'Saved',recent:'Recent payments',balance:'Outstanding balance',monthlyDed:'Pre-agreed monthly deduction',onetime:'Override deduction for month',k_adv:'Advance',k_open:'Opening balance',k_ded:'Deduction',k_dch:'Pre-agreed deduction changed',k_one:'Month deduction adjusted',k_rev:'Reversal',days:'Weekday days earned',paidSun:'Paid Sundays',sunWork:'Sunday worked',rate:'Per-day rate',gross:'Gross salary',bonus:'Overtime / Extras',ded:'Advance deduction',paid:'Total salary lifted',net:'Net payable',overdue:'Overdue by {0} days',dueIn:'Due in {0} days',dueOn:'Due {0}',settled:'Settled',finalize:'Finalize month',finalized:'Finalized',reopen:'Reopen month',confirmFin:'Lock this month and post advance deductions?',payslip:'Print Payslip',summary:'Monthly summary',print:'Print / PDF',excel:'Download Excel (.xls)',total:'Total',flag:'Deduction exceeds net salary',lim:'Staff can edit last N days',div:'Per-day divisor',d_cal:'Calendar days',d_30:'30 days',d_work:'Working days (no Sundays)',pinA:'Admin PIN',pinS:'Staff PIN',backup:'Copy backup',restore:'Restore from pasted backup',copied:'Backup copied',restored:'Restored',close:'Close',lang:'Language',ledger:'Ledger',balCol:'Balance',reverse:'Reverse',confirmRev:'Reverse this entry?',month:'Month',days_n:'Days',ok:'OK',neterr:'Cannot reach the server. Check internet or Server URL.',nosave:'Warning: data could not be saved! Take a backup.',cb:'Cash book',from:'From',to:'To',out:'Total paid out',inn:'Total received back',netOut:'Net paid out',nomode:'Mode not recorded',noTx:'No transactions',k_advrev:'Advance reversal',
+import_btn:'+ Import CSV',import_title:'Import Employees',import_help:'Format per line: Name, Monthly Salary, Joining Date (YYYY-MM-DD), Phone (optional)',import_paste:'Paste CSV or Excel rows here:',import_or:'or choose a CSV file:',import_run:'Import Now',import_done:'Imported {0} new, skipped {1} duplicates.',dash:'Activity Dashboard',all:'All',by:'By',action:'Action',att_today:'Today Attended',total_emp:'Active Employees',unmarked:'Unmarked',cash_adv_only:'Staff can record advances only via Cash.',mark_all_p:'Mark All Present',mark_all_done:'All active employees marked Present for this day.',no_adv_emps:'No employees with outstanding advance balance.',api_url:'Google Apps Script Web App URL',save_url:'Connect Server',change_url:'Change Server URL',dup_emp:'An employee with this name or phone already exists.',ot_add:'+ Overtime / Extra',ot_title:'Overtime / Extras',shift_info:'Shift: 11:00 AM – 8:30 PM (30m grace; Late does not deduct half-day)',
+adv_bal_short:'Total Advance Left',ded_this_mo:'Deduct This Month (Editable)',rem_adv:'Balance After Deduction',pre_agreed_note:'Pre-agreed monthly deduction: {0}',reset_agreed:'Reset to pre-agreed',absent_days:'Absent days',half_days:'Half days',lifted_sec:'Salary Lifted This Month (Entries)',no_lifted:'No salary lifted yet for this month.',search_emp:'Search employee by name or phone...',filter_all:'All',filter_act:'Active',filter_inact:'Inactive',edit_emp:'Edit',back_list:'← Back to List',att_sec:'Attendance Breakdown',sal_sec:'Earnings & Overtime',ded_sec:'Advance Account & Deduction',tap_details:'Tap employee to view account & adjust deduction'},
+hi:{app:'अनिल प्लास्टिक्स वेतन',admin:'एडमिन',staff:'स्टाफ',pin:'पिन',login:'लॉग इन',logout:'लॉग आउट',wrong:'गलत पिन',att:'उपस्थिति',payroll:'पेरोल',adv:'अग्रिम',emps:'कर्मचारी',pm:'भुगतान',settings:'सेटिंग्स',pres:'उपस्थित',half:'आधा दिन',abs:'अनुपस्थित',late:'देर (>11:30)',lP:'उ',lH:'आ',lA:'अ',grid:'मासिक ग्रिड',list:'दैनिक सूची',sunday:'रविवार: सवेतन अवकाश। उपस्थित करने पर 1 अतिरिक्त दिन मिलेगा।',locked:'यह तारीख या माह लॉक है।',noemp:'इस तारीख के लिए कोई कर्मचारी नहीं।',date:'तारीख',name:'नाम',phone:'फ़ोन',join:'नियुक्ति तिथि',exit:'छोड़ने की तिथि (वैकल्पिक)',salEff:'वेतन प्रभावी तिथि',salary:'मासिक वेतन',status:'स्थिति',active:'सक्रिय',inactive:'निष्क्रिय',add:'कर्मचारी जोड़ें',save:'सहेजें',cancel:'रद्द करें',req:'कृपया आवश्यक जानकारी भरें।',amount:'राशि',note:'टिप्पणी',mode:'माध्यम',cash:'नकद',bank:'बैंक',upi:'यूपीआई',type:'प्रकार',ty_salary:'वेतन',ty_part:'आंशिक भुगतान',ty_adv:'अग्रिम',ty_other:'अन्य',forMonth:'किस माह के लिए',saved:'सहेजा गया',recent:'हाल के भुगतान',balance:'बकाया शेष',monthlyDed:'पूर्व-तय मासिक कटौती',onetime:'इस माह की कटौती बदलें',k_adv:'अग्रिम',k_open:'प्रारंभिक शेष',k_ded:'कटौती',k_dch:'पूर्व-तय कटौती बदली',k_one:'माह की कटौती बदली',k_rev:'उलट प्रविष्टि',days:'कार्यदिवस अर्जित',paidSun:'सवेतन रविवार',sunWork:'रविवार कार्य',rate:'प्रतिदिन दर',gross:'कुल वेतन (Gross)',bonus:'ओवरटाइम / अतिरिक्त',ded:'अग्रिम कटौती',paid:'कुल उठाया गया वेतन (Lifted)',net:'देय राशि (Net Payable)',overdue:'{0} दिन विलंब',dueIn:'{0} दिन में देय',dueOn:'देय तिथि {0}',settled:'चुकता',finalize:'माह अंतिम करें',finalized:'अंतिम किया गया',reopen:'माह फिर खोलें',confirmFin:'माह लॉक करें और अग्रिम कटौती दर्ज करें?',payslip:'वेतन पर्ची प्रिंट',summary:'मासिक सारांश',print:'प्रिंट / पीडीएफ',excel:'एक्सेल डाउनलोड (.xls)',total:'कुल',flag:'कटौती शुद्ध वेतन से अधिक है',lim:'स्टाफ पिछले N दिन बदल सकता है',div:'प्रतिदिन भाजक',d_cal:'कैलेंडर दिन',d_30:'30 दिन',d_work:'कार्य दिवस (रविवार छोड़कर)',pinA:'एडमिन पिन',pinS:'स्टाफ पिन',backup:'बैकअप कॉपी करें',restore:'चिपकाए बैकअप से बहाल करें',copied:'बैकअप कॉपी हुआ',restored:'बहाल हुआ',close:'बंद करें',lang:'भाषा',ledger:'खाता',balCol:'शेष',reverse:'उलटें',confirmRev:'यह प्रविष्टि उलटें?',month:'माह',days_n:'दिन',ok:'ठीक है',neterr:'सर्वर से संपर्क नहीं हो पा रहा। इंटरनेट या सर्वर URL जाँचें।',nosave:'चेतावनी: डेटा सहेजा नहीं जा सका! बैकअप लें।',cb:'कैश बुक',from:'से',to:'तक',out:'कुल निकासी',inn:'कुल वापसी',netOut:'शुद्ध निकासी',nomode:'माध्यम दर्ज नहीं',noTx:'कोई लेन-देन नहीं',k_advrev:'अग्रिम उलट',
+import_btn:'+ सीएसवी आयात करें',import_title:'कर्मचारी सूची आयात करें',import_help:'प्रति पंक्ति प्रारूप: नाम, मासिक वेतन, नियुक्ति तिथि (YYYY-MM-DD), फोन (वैकल्पिक)',import_paste:'यहाँ CSV या Excel पंक्तियाँ चिपकाएँ:',import_or:'या CSV फ़ाइल चुनें:',import_run:'अभी आयात करें',import_done:'{0} नए आयात किए गए, {1} डुप्लिकेट छोड़े गए।',dash:'गतिविधि डैशबोर्ड',all:'सभी',by:'द्वारा',action:'गतिविधि',att_today:'आज उपस्थिति',total_emp:'सक्रिय कर्मचारी',unmarked:'अचिह्नित',cash_adv_only:'स्टाफ केवल नकद में अग्रिम दर्ज कर सकता है।',mark_all_p:'सभी को उपस्थित दर्ज करें',mark_all_done:'इस दिन सभी सक्रिय कर्मचारियों को उपस्थित दर्ज कर दिया गया है।',no_adv_emps:'किसी कर्मचारी का अग्रिम बकाया नहीं है।',api_url:'Google Apps Script Web App URL',save_url:'सर्वर जोड़ें',change_url:'सर्वर URL बदलें',dup_emp:'इस नाम या फ़ोन वाला कर्मचारी पहले से मौजूद है।',ot_add:'+ ओवरटाइम / अतिरिक्त',ot_title:'ओवरटाइम / अतिरिक्त',shift_info:'समय: सुबह 11:00 – रात 8:30 (30 मिनट छूट; देर से आने पर आधा दिन नहीं कटता)',
+adv_bal_short:'कुल बकाया अग्रिम',ded_this_mo:'इस माह कटौती (बदल सकते हैं)',rem_adv:'कटौती के बाद शेष अग्रिम',pre_agreed_note:'पूर्व-तय मासिक कटौती: {0}',reset_agreed:'पूर्व-तय राशि पर रीसेट करें',absent_days:'अनुपस्थित दिन',half_days:'आधा दिन',lifted_sec:'इस माह उठाया गया वेतन (प्रविष्टियाँ)',no_lifted:'इस माह अभी तक कोई वेतन नहीं उठाया गया।',search_emp:'नाम या फ़ोन से कर्मचारी खोजें...',filter_all:'सभी',filter_act:'सक्रिय',filter_inact:'निष्क्रिय',edit_emp:'संपादित करें',back_list:'← सूची पर वापस जाएँ',att_sec:'उपस्थिति विवरण',sal_sec:'कमाई और ओवरटाइम',ded_sec:'अग्रिम खाता और कटौती',tap_details:'खाता देखने और कटौती बदलने के लिए टैप करें'}};
 
 /* ===== helpers & Bridge ===== */
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5),r2=x=>Math.round(x*100)/100;
 const td=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S,L='en',role=null,lr='admin',v='att',sel=null,ad=td(),grid=0,ov=null,API_URL=DEFAULT_API_URL;
+let payEmpId=null,empSearch='',empFilter='active';
 try{L=localStorage.getItem('pl_lang')||'en';API_URL=localStorage.getItem('pl_api_url')||DEFAULT_API_URL}catch(e){}
 
 const t=(k,...a)=>(T[L][k]??T.en[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
@@ -76,10 +96,10 @@ async function push(){if(!cred)return;if(sav){tmr=setTimeout(push,700);return}sa
 try{const r=await api('save',cred.role,cred.pin,ver,cred.role=='admin'?JSON.parse(JSON.stringify(S)):null,a,p);if(!r.ok)throw 0;ver=r.ver;cred.pin=sp;if(!dirty)S=norm(r.state)}
 catch(e){PA={...a,...PA};PP=p.concat(PP);toast(t('nosave'));tmr=setTimeout(push,5000)}finally{sav=0}}
 function startPoll(){clearInterval(pt);pt=setInterval(async()=>{if(!cred||sav||dirty||Object.keys(PA).length||PP.length)return;try{const r=await api('pull',cred.role,cred.pin,ver);if(r.ok&&r.ver!=ver&&r.state&&!dirty){S=norm(r.state);ver=r.ver;const ae=document.activeElement;if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))&&!sel&&(!ov||ov=='cb'||ov=='sum'||ov=='dash')&&v!='pm')render()}}catch(e){}},15000)}
-function logout(){role=null;cred=null;ov=null;S=norm(null);clearInterval(pt);render()}
+function logout(){role=null;cred=null;ov=null;payEmpId=null;sel=null;S=norm(null);clearInterval(pt);render()}
 const lg=m=>S.log.push({at:Date.now(),by:role,m});
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;background:var(--fg);color:var(--bg);padding:14px;border-radius:12px;z-index:20;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
-function ask(m,f){const d=document.createElement('div');d.className='sheet';d.style.zIndex=9;d.innerHTML=`<p class=big>${esc(m)}</p><button class=b id=y>${t('ok')}</button><button class="b s" id=n>${t('cancel')}</button>`;document.body.appendChild(d);d.querySelector('#y').onclick=()=>{d.remove();f()};d.querySelector('#n').onclick=()=>d.remove()}
+function ask(m,f){const d=document.createElement('div');d.className='sheet';d.style.zIndex=9;d.innerHTML=`<div class=sheet-inner><p class=big>${esc(m)}</p><button class=b id=y>${t('ok')}</button><button class="b s" id=n>${t('cancel')}</button></div>`;document.body.appendChild(d);d.querySelector('#y').onclick=()=>{d.remove();f()};d.querySelector('#n').onclick=()=>d.remove()}
 window.alert=m=>toast(m);
 const seg=(items,cur,fn)=>`<div class=seg>${items.map(([k,l])=>`<button class="${cur==k?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`;
 
@@ -99,11 +119,20 @@ function salOnDate(e, dt) {
 function calc(e, m) {
   const [y, mo] = m.split('-').map(Number);
   const n = new Date(y, mo, 0).getDate();
-  const paid = r2(S.pays.filter(p => p.emp == e.id && p.mo == m && p.ty !== 'adv' && !p.rv).reduce((s, p) => s + p.a, 0));
+  const liftedEntries = S.pays.filter(p => p.emp == e.id && p.mo == m && p.ty !== 'adv' && !p.rv);
+  const paid = r2(liftedEntries.reduce((s, p) => s + p.a, 0));
   const f = (S.fin[m] || {}).rows?.[e.id];
   const b = Math.max(bal(e.id), 0);
   if (f) {
-    return { ...f, advBal: b, paid, net: r2(f.gross + f.cp - f.ded - paid) };
+    return {
+      ...f,
+      absDays: f.absDays || 0,
+      halfDays: f.halfDays || 0,
+      advBal: b,
+      liftedEntries,
+      paid,
+      net: r2(f.gross + f.cp - f.ded - paid)
+    };
   }
 
   let wd = 0;
@@ -112,7 +141,7 @@ function calc(e, m) {
   }
   const dv = S.set.div == '30' ? 30 : S.set.div == 'work' ? wd : n;
 
-  let wk = 0, sn = 0, xs = 0, grossRaw = 0;
+  let wk = 0, sn = 0, xs = 0, absDays = 0, halfDays = 0, grossRaw = 0;
   const sunDates = [];
 
   for (let d = 1; d <= n; d++) {
@@ -123,9 +152,12 @@ function calc(e, m) {
     const daySal = salOnDate(e, k);
     const dayRate = daySal / dv;
     const a = S.att[e.id + '|' + k];
-    const x = a ? ({ P: 1, H: 0.5 }[a.s] || 0) : 0;
+    const sCode = a ? a.s : '';
+    const x = ({ P: 1, H: 0.5 }[sCode] || 0);
 
     if (w !== 0) {
+      if (sCode === 'A') absDays += 1;
+      if (sCode === 'H') { halfDays += 1; absDays += 0.5; }
       wk += x;
       grossRaw += dayRate * x;
     } else {
@@ -151,10 +183,11 @@ function calc(e, m) {
   const gross = r2(grossRaw);
   const cp = r2((S.comp[e.id + '|' + m] || []).reduce((s, c) => s + c.a, 0));
 
-  // If admin explicitly entered a custom deduction for this employee & month in S.one, use it; otherwise use scheduled monthly deduction
+  // Pre-agreed monthly deduction is used by default unless overridden for this specific month in S.one
   const key = e.id + '|' + m;
   const hasCustom = Object.prototype.hasOwnProperty.call(S.one, key);
-  const requestedDed = hasCustom ? Math.max(+S.one[key] || 0, 0) : Math.max(e.ded || 0, 0);
+  const preAgreed = Math.max(e.ded || 0, 0);
+  const requestedDed = hasCustom ? Math.max(+S.one[key] || 0, 0) : preAgreed;
   const ded = r2(Math.min(requestedDed, b));
 
   return {
@@ -162,11 +195,16 @@ function calc(e, m) {
     wk: r2(wk),
     sn: r2(sn),
     xs: r2(xs),
+    absDays: r2(absDays),
+    halfDays,
     days,
     gross,
     cp,
     advBal: b,
+    preAgreed,
+    hasCustom,
     ded,
+    liftedEntries,
     paid,
     net: r2(gross + cp - ded - paid),
     flag: ded > (gross + cp)
@@ -195,16 +233,16 @@ function vAtt() {
   const minAttr = role == 'admin' ? '' : `min="${minStaffDate()}" max="${td()}"`;
   let h = `<div class=row><input type=date value="${ad}" ${minAttr} onchange="ad=this.value||td();render()"><button class="b s" onclick="grid=!grid;render()">${t(grid ? 'list' : 'grid')}</button></div>`;
   if (grid) return h + gridH();
-  h += `<p class=note style="font-size:12px;margin:6px 0">${t('shift_info')}</p>`;
+  h += `<p class=note style="margin:6px 0">${t('shift_info')}</p>`;
   if (sun) h += `<p class=note>${t('sunday')}</p>`;
   if (es.length && canEdit(ad)) {
-    h += `<button class="b s" style="margin-bottom:8px" onclick="markAllP()">${t('mark_all_p')}</button>`;
+    h += `<button class="b s" style="margin-bottom:8px" onclick="markAllP()">✓ ${t('mark_all_p')}</button>`;
   }
   return h + (es.map(e => {
     const rec = S.att[e.id + '|' + ad] || {};
     const a = rec.s;
     const isLate = !!rec.late;
-    return `<div class=card><div class=kv><b>${esc(e.name)}</b>${isLate ? `<span class=wn style="font-size:12px;font-weight:600">⏰ ${t('late')}</span>` : ''}</div><div class=seg>${['P', 'H', 'A'].map(s => `<button class="${a == s ? 'on ' + s : ''}" onclick="mark('${e.id}','${s}')">${t({ P: 'pres', H: 'half', A: 'abs' }[s])}</button>`).join('')}${a == 'P' ? `<button class="${isLate ? 'on L' : ''}" onclick="toggleLate('${e.id}')">${t('late')}</button>` : ''}</div></div>`;
+    return `<div class=card><div class=kv><b>${esc(e.name)}</b>${isLate ? `<span class="pill pill-wn">⏰ ${t('late')}</span>` : ''}</div><div class=seg>${['P', 'H', 'A'].map(s => `<button class="${a == s ? 'on ' + s : ''}" onclick="mark('${e.id}','${s}')">${t({ P: 'pres', H: 'half', A: 'abs' }[s])}</button>`).join('')}${a == 'P' ? `<button class="${isLate ? 'on L' : ''}" onclick="toggleLate('${e.id}')">${t('late')}</button>` : ''}</div></div>`;
   }).join('') || `<p class=note>${t('noemp')}</p>`);
 }
 
@@ -254,7 +292,7 @@ function toggleLate(id) {
   render();
 }
 
-/* ===== Payroll View (Per-Employee Advance Deduction Prompt + Excel Export) ===== */
+/* ===== Payroll View: Clean List -> Individual Employee Account Screen ===== */
 function eligibleForMonth(e, m) {
   if (S.fin[m]?.rows?.[e.id]) return true;
   if (e.join > m + '-31') return false;
@@ -274,30 +312,134 @@ function setMonthAdvDed(empId, val) {
   render();
 }
 
+function resetMonthAdvDed(empId) {
+  if (S.fin[ym]) return toast(t('locked'));
+  delete S.one[empId + '|' + ym];
+  save();
+  render();
+}
+
 function vPay() {
+  // INDIVIDUAL EMPLOYEE PAYROLL ACCOUNT SCREEN
+  if (payEmpId) {
+    const e = S.emps.find(x => x.id == payEmpId);
+    if (!e) { payEmpId = null; return vPay(); }
+    const fz = S.fin[ym];
+    const c = calc(e, ym);
+    const remAdv = Math.max(0, r2(c.advBal - (fz ? 0 : c.ded)));
+
+    return `
+      <div class=row style="margin-bottom:8px">
+        <button class="b s sm" onclick="payEmpId=null;render()">${t('back_list')}</button>
+        <span class=note style="text-align:right;font-weight:600">${MY(ym)}</span>
+      </div>
+
+      <div class="hero-pay">
+        <div>
+          <div style="font-size:18px;font-weight:700">${esc(e.name)}</div>
+          <div class=note>${esc(e.phone || '')} · ${t('salary')}: ${M(e.salary)}</div>
+        </div>
+        <div style="text-align:right">
+          <div class=note>${t('net')}</div>
+          <div style="font-size:22px;font-weight:800;color:var(--ac)">${M(c.net)}</div>
+        </div>
+      </div>
+
+      ${c.flag ? `<div class="card" style="border-color:var(--bad);background:var(--bad-soft)"><b class=bad>⚠ ${t('flag')}</b></div>` : ''}
+
+      <div class=sec-title>${t('att_sec')}</div>
+      <div class=card>
+        <div class=kv><span>${t('days')}</span><b>${N(c.wk)}</b></div>
+        <div class=kv><span>${t('paidSun')}</span><b>${N(c.sn)}</b></div>
+        ${c.xs > 0 ? `<div class=kv><span>${t('sunWork')}</span><b>+${N(c.xs)}</b></div>` : ''}
+        <div class=kv><span>${t('absent_days')}</span><b class="${c.absDays > 0 ? 'bad' : ''}">${N(c.absDays)}</b></div>
+        <div class=kv style="border-top:1px solid var(--bd);margin-top:4px;padding-top:6px"><b>${t('days_n')} (Total Payable Days)</b><b>${N(c.days)}</b></div>
+      </div>
+
+      <div class=sec-title>${t('sal_sec')}</div>
+      <div class=card>
+        <div class=kv><span>${t('rate')}</span><span>${M(c.rate)}</span></div>
+        <div class=kv><span>${t('gross')}</span><b>${M(c.gross)}</b></div>
+        <div class=kv><span>${t('bonus')}</span><b>${M(c.cp)}</b></div>
+        <div class=kv style="border-top:1px solid var(--bd);margin-top:4px;padding-top:6px"><b>Total Earnings</b><b>${M(r2(c.gross + c.cp))}</b></div>
+      </div>
+
+      <div class=sec-title>${t('lifted_sec')}</div>
+      <div class=card>
+        ${c.liftedEntries.length ? c.liftedEntries.map(p => `
+          <div class="entry-row">
+            <div>
+              <div><b>${D(p.d)}</b> · <span class="pill pill-wn">${t('ty_' + p.ty)}</span> (${t(p.mode)})</div>
+              ${p.n ? `<div class=note>${esc(p.n)}</div>` : ''}
+            </div>
+            <b>${M(p.a)}</b>
+          </div>`).join('') : `<div class=note>${t('no_lifted')}</div>`}
+        <div class=kv style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px">
+          <b>${t('paid')}</b>
+          <b class="${c.paid > 0 ? 'bad' : ''}">${M(c.paid)}</b>
+        </div>
+      </div>
+
+      <div class=sec-title>${t('ded_sec')}</div>
+      <div class="${(c.advBal > 0 || c.ded > 0) ? 'ded-box' : 'card'}">
+        <div class=kv><span>${t('adv_bal_short')}</span><b class="${c.advBal > 0 ? 'wn' : ''}">${M(c.advBal)}</b></div>
+        ${c.preAgreed > 0 ? `<div class=kv><span class=note>${t('pre_agreed_note', M(c.preAgreed))}</span>${(!fz && c.hasCustom) ? `<button class="b s sm" onclick="resetMonthAdvDed('${e.id}')">${t('reset_agreed')}</button>` : ''}</div>` : ''}
+        ${(c.advBal > 0 || c.ded > 0) ? `
+          <div class=kv style="margin-top:8px">
+            <b>${t('ded_this_mo')}</b>
+            ${fz ? `<b>${M(c.ded)}</b>` : `<input type=number inputmode=decimal min=0 max="${c.advBal}" value="${c.ded}" onchange="setMonthAdvDed('${e.id}', this.value)">`}
+          </div>
+          <div class=kv style="margin-top:6px;border-top:1px solid rgba(0,0,0,0.08);padding-top:6px">
+            <span class=note>${t('rem_adv')}</span>
+            <b>${M(remAdv)}</b>
+          </div>` : `<div class=note style="margin-top:4px">${t('no_adv_emps')}</div>`}
+      </div>
+
+      <div class=row style="margin-top:12px">
+        <button class="b s" onclick="ov='slip';sel='${e.id}';render()">🖨 ${t('payslip')}</button>
+        ${!fz ? `<button class="b s" onclick="ov='ot';sel='${e.id}';render()">${t('ot_add')}</button>` : ''}
+        <button class="b" style="margin-top:0" onclick="ov='pay';sel='${e.id}';render()">+ ${t('pm')}</button>
+      </div>
+    `;
+  }
+
+  // MASTER MONTHLY PAYABLE LIST (Tap any employee to open individual account)
   const fz = S.fin[ym], [y, mo] = ym.split('-').map(Number);
   const due = (y + (mo == 12)) + '-' + pad(mo % 12 + 1) + '-05';
   const dd = Math.round((new Date(due + 'T00:00:00') - new Date(td() + 'T00:00:00')) / 864e5);
   const es = S.emps.filter(e => eligibleForMonth(e, ym));
   const cs = es.map(e => [e, calc(e, ym)]);
   const tot = r2(cs.reduce((s, [, c]) => s + c.net, 0));
-  const ind = tot <= 0 && es.length ? `<span>${t('settled')}</span>` : dd < 0 ? `<span class=bad>${t('overdue', N(-dd))}</span>` : `<span class=wn>${t('dueIn', N(dd))}</span>`;
+  const ind = tot <= 0 && es.length ? `<span class="pill pill-ok">${t('settled')}</span>` : dd < 0 ? `<span class="pill pill-bad">${t('overdue', N(-dd))}</span>` : `<span class="pill pill-wn">${t('dueIn', N(dd))}</span>`;
 
-  return `<div class=card><input type=month value="${ym}" onchange="ym=this.value||ym;render()"><div class=kv><span>${t('dueOn', D(due))}</span>${ind}</div><div class=kv><b>${t('net')}</b><b>${M(tot)}</b></div>${fz ? `<button class="b s" onclick="reopen()">${t('reopen')}</button>` : `<button class=b onclick="fin()">${t('finalize')}</button>`}<div class=row style="margin-top:8px"><button class="b s" onclick="ov='sum';render()">${t('summary')}</button><button class="b s" onclick="exportPayrollExcel()">📥 ${t('excel')}</button></div></div>` +
-    cs.map(([e, c]) => {
-      const hasAdv = c.advBal > 0 || c.ded > 0;
-      const advSection = hasAdv ? `
-        <div class="ded-box">
-          <div class=kv><span class=note>${t('adv_bal_short')}:</span><b class=wn>${M(c.advBal)}</b></div>
-          <div class=kv style="margin-top:4px">
-            <span>${t('ded_this_mo')}:</span>
-            ${fz ? `<b>${M(c.ded)}</b>` : `<input type=number inputmode=decimal min=0 max="${c.advBal}" value="${c.ded}" onchange="setMonthAdvDed('${e.id}', this.value)">`}
+  return `
+    <div class=card>
+      <input type=month value="${ym}" onchange="ym=this.value||ym;render()">
+      <div class=kv style="margin-top:8px"><span>${t('dueOn', D(due))}</span>${ind}</div>
+      <div class=kv style="margin-top:4px"><b>${t('net')}</b><b style="font-size:20px;color:var(--ac)">${M(tot)}</b></div>
+      ${fz ? `<button class="b s" onclick="reopen()">${t('reopen')}</button>` : `<button class=b onclick="fin()">${t('finalize')}</button>`}
+      <div class=row style="margin-top:8px">
+        <button class="b s" onclick="ov='sum';render()">${t('summary')}</button>
+        <button class="b s" onclick="exportPayrollExcel()">📥 ${t('excel')}</button>
+      </div>
+    </div>
+    <p class=note style="margin:8px 2px">${t('tap_details')}</p>
+    ${cs.map(([e, c]) => `
+      <div class="card tap" onclick="payEmpId='${e.id}';render()">
+        <div class=kv>
+          <div>
+            <b>${esc(e.name)}</b>
+            ${!e.active ? `<span class="pill pill-bad" style="margin-left:4px">${t('inactive')}</span>` : ''}
+            ${c.flag ? `<span class="pill pill-bad" style="margin-left:4px">⚠</span>` : ''}
           </div>
-          <div class=kv style="margin-top:4px;font-size:12px"><span class=note>${t('rem_adv')}:</span><span class=note>${M(Math.max(0, r2(c.advBal - (fz ? 0 : c.ded))))}</span></div>
-        </div>` : '';
-
-      return `<div class=card><div class=kv><b>${esc(e.name)}</b>${!e.active ? `<span class=bad style="font-size:12px">${t('inactive')}</span>` : ''}</div>${c.flag ? `<div class=bad>⚠ ${t('flag')}</div>` : ''}<div class=kv><span>${t('days_n')}</span><span>${N(c.days)}</span></div><div class=kv><span>${t('gross')}</span><span>${M(c.gross + c.cp)}</span></div>${advSection}<div class=kv><span>${t('paid')}</span><span>${M(c.paid)}</span></div><div class=kv><b>${t('net')}</b><b>${M(c.net)}</b></div><div class=row><button class="b s" onclick="ov='slip';sel='${e.id}';render()">${t('payslip')}</button><button class="b s" onclick="ov='ot';sel='${e.id}';render()">${t('ot_add')}</button><button class="b s" onclick="ov='pay';sel='${e.id}';render()">+ ${t('pm')}</button></div></div>`;
-    }).join('');
+          <b style="font-size:17px;color:var(--ac)">${M(c.net)} ›</b>
+        </div>
+        <div class=kv style="margin-top:4px;font-size:13px">
+          <span class=note>${t('days_n')}: ${N(c.days)} · ${t('gross')}: ${M(c.gross + c.cp)}</span>
+          <span class=note>${c.ded > 0 ? `${t('ded')}: -${N(c.ded)}` : ''}${c.paid > 0 ? ` · ${t('paid')}: -${N(c.paid)}` : ''}</span>
+        </div>
+      </div>`).join('') || `<p class=note>${t('noemp')}</p>`}
+  `;
 }
 
 function exportPayrollExcel() {
@@ -314,6 +456,7 @@ function exportPayrollExcel() {
       <td style="text-align:right">${e.salary.toFixed(2)}</td>
       <td style="text-align:right">${c.rate.toFixed(2)}</td>
       <td style="text-align:right">${c.wk}</td>
+      <td style="text-align:right">${c.absDays}</td>
       <td style="text-align:right">${c.sn}</td>
       <td style="text-align:right">${c.xs}</td>
       <td style="text-align:right">${c.days}</td>
@@ -330,7 +473,7 @@ function exportPayrollExcel() {
     <head><meta charset="utf-8"></head>
     <body>
       <table border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:11pt;">
-        <tr><th colspan="16" style="background:#1f6f5c;color:#ffffff;font-size:14pt;padding:8px;">ANIL PLASTICS — MONTHLY PAYROLL STATEMENT (${MY(ym).toUpperCase()})</th></tr>
+        <tr><th colspan="17" style="background:#1f6f5c;color:#ffffff;font-size:14pt;padding:8px;">ANIL PLASTICS — MONTHLY PAYROLL STATEMENT (${MY(ym).toUpperCase()})</th></tr>
         <tr style="background:#e8f0ed;font-weight:bold;">
           <th>S.No</th>
           <th>Employee Name</th>
@@ -339,6 +482,7 @@ function exportPayrollExcel() {
           <th>Monthly Salary</th>
           <th>Per-Day Rate</th>
           <th>Weekday Days</th>
+          <th>Absent Days</th>
           <th>Paid Sundays</th>
           <th>Sunday Worked</th>
           <th>Total Days</th>
@@ -346,7 +490,7 @@ function exportPayrollExcel() {
           <th>Overtime / Extras</th>
           <th>Advance Balance</th>
           <th>Advance Deducted</th>
-          <th>Already Paid</th>
+          <th>Salary Lifted</th>
           <th>Net Payable</th>
         </tr>
         ${rowsHtml}
@@ -355,6 +499,7 @@ function exportPayrollExcel() {
           <td style="text-align:right">${sumCol(e => e.salary).toFixed(2)}</td>
           <td></td>
           <td style="text-align:right">${sumCol((e, c) => c.wk)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.absDays)}</td>
           <td style="text-align:right">${sumCol((e, c) => c.sn)}</td>
           <td style="text-align:right">${sumCol((e, c) => c.xs)}</td>
           <td style="text-align:right">${sumCol((e, c) => c.days)}</td>
@@ -433,7 +578,7 @@ function reopen() {
 function vAdv() {
   if (!sel) {
     const advEmps = S.emps.filter(e => bal(e.id) > 0);
-    return (advEmps.map(e => `<div class=card onclick="sel='${e.id}';render()"><div class=kv><b>${esc(e.name)}</b><b>${M(bal(e.id))}</b></div><div class=note>${t('monthlyDed')}: ${M(e.ded || 0)}</div></div>`).join('')) || `<p class=note style="padding:16px 0;text-align:center">${t('no_adv_emps')}</p>`;
+    return (advEmps.map(e => `<div class="card tap" onclick="sel='${e.id}';render()"><div class=kv><b>${esc(e.name)}</b><b class=wn>${M(bal(e.id))}</b></div><div class=note>${t('monthlyDed')}: ${M(e.ded || 0)}</div></div>`).join('')) || `<p class=note style="padding:16px 0;text-align:center">${t('no_adv_emps')}</p>`;
   }
   const e = S.emps.find(x => x.id == sel), cm = ym;
   let b = 0;
@@ -441,7 +586,7 @@ function vAdv() {
     b = r2(b + x.a);
     return `<tr class="${x.rv ? 'rv' : ''}"><td>${D(x.d)}</td><td>${t('k_' + x.k)}${x.mo ? ' ' + MY(x.mo) : ''}<br><small>${esc(x.n)}</small></td><td>${x.a ? N(x.a) : ''}</td><td>${N(b)}</td><td>${['adv', 'open', 'ded'].includes(x.k) && !x.rv ? `<button class="b s sm" onclick="rvs('${x.id}')">↺</button>` : ''}</td></tr>`;
   }).join('');
-  return `<button class="b s" onclick="sel=null;render()">←</button><h2>${esc(e.name)}</h2><div class=big>${t('balance')}: ${M(bal(e.id))}</div><div class=card><label>${t('date')}<input id=a1 type=date value="${td()}"></label><label>${t('amount')}<input id=a2 type=number inputmode=decimal></label><select id=a3><option value=adv>${t('k_adv')}</option><option value=open>${t('k_open')}</option></select><label>${t('note')}<input id=a4></label><button class=b onclick="addAdv()">${t('add')}</button></div>
+  return `<button class="b s sm" style="margin-bottom:8px" onclick="sel=null;render()">${t('back_list')}</button><h2>${esc(e.name)}</h2><div class=big>${t('balance')}: <span class=wn>${M(bal(e.id))}</span></div><div class=card><label>${t('date')}<input id=a1 type=date value="${td()}"></label><label>${t('amount')}<input id=a2 type=number inputmode=decimal></label><select id=a3><option value=adv>${t('k_adv')}</option><option value=open>${t('k_open')}</option></select><label>${t('note')}<input id=a4></label><button class=b onclick="addAdv()">${t('add')}</button></div>
   <div class=card><label>${t('monthlyDed')}<input id=md type=number inputmode=decimal value="${e.ded || 0}"></label><button class=b onclick="setDed()">${t('save')}</button><label>${t('month')}<input type=month value="${cm}" onchange="ym=this.value||ym;render()"></label><label>${t('onetime')} (${MY(cm)})<input id=ot type=number inputmode=decimal value="${S.one[e.id + '|' + cm] !== undefined ? S.one[e.id + '|' + cm] : ''}"></label><button class=b onclick="setOne()">${t('save')}</button></div>
   <h2>${t('ledger')}</h2><div class=scroll><table class=g><tr><th>${t('date')}</th><th>${t('type')}</th><th>${t('amount')}</th><th>${t('balCol')}</th><th></th></tr>${rows}</table></div>`;
 }
@@ -496,18 +641,75 @@ function rvs(id) {
   });
 }
 
-/* ===== Employees View + Duplicate-Safe Import ===== */
+/* ===== Master Employee Directory + Pre-Agreed Deduction & Duplicate-Safe Import ===== */
 function vEmp() {
   if (sel) {
     const e = sel == 'new' ? {} : S.emps.find(x => x.id == sel);
-    return `<div class=card><label>${t('name')}<input id=en value="${esc(e.name)}"></label><label>${t('phone')}<input id=ep type=tel value="${esc(e.phone)}"></label><label>${t('join')}<input id=ej type=date value="${e.join || td()}"></label><label>${t('exit')}<input id=ex type=date value="${e.exit || ''}"></label><label>${t('salary')}<input id=es type=number inputmode=decimal value="${e.salary || ''}"></label>${sel != 'new' ? `<label>${t('salEff')}<input id=ese type=date value="${td()}"></label>` : ''}<label>${t('status')}<select id=ea><option value=1 ${e.active !== false ? 'selected' : ''}>${t('active')}</option><option value=0 ${e.active === false ? 'selected' : ''}>${t('inactive')}</option></select></label><button class=b onclick="saveE()">${t('save')}</button><button class="b s" onclick="sel=null;render()">${t('cancel')}</button></div>`;
+    return `
+      <button class="b s sm" style="margin-bottom:8px" onclick="sel=null;render()">${t('back_list')}</button>
+      <div class=card>
+        <label>${t('name')}<input id=en value="${esc(e.name)}"></label>
+        <label>${t('phone')}<input id=ep type=tel value="${esc(e.phone)}"></label>
+        <label>${t('join')}<input id=ej type=date value="${e.join || td()}"></label>
+        <label>${t('exit')}<input id=ex type=date value="${e.exit || ''}"></label>
+        <label>${t('salary')}<input id=es type=number inputmode=decimal value="${e.salary || ''}"></label>
+        ${sel != 'new' ? `<label>${t('salEff')}<input id=ese type=date value="${td()}"></label>` : ''}
+        <label>${t('monthlyDed')}<input id=ed type=number inputmode=decimal value="${e.ded || 0}"></label>
+        <label>${t('status')}<select id=ea><option value=1 ${e.active !== false ? 'selected' : ''}>${t('active')}</option><option value=0 ${e.active === false ? 'selected' : ''}>${t('inactive')}</option></select></label>
+        <button class=b onclick="saveE()">${t('save')}</button>
+        <button class="b s" onclick="sel=null;render()">${t('cancel')}</button>
+      </div>`;
   }
-  return `<div class=row><button class=b onclick="sel='new';render()">+ ${t('add')}</button><button class="b s" onclick="ov='imp';render()">${t('import_btn')}</button></div>` +
-    S.emps.map(e => `<div class=card onclick="sel='${e.id}';render()"><div class=kv><b>${esc(e.name)}</b><span class="${e.active ? '' : 'bad'}">${t(e.active ? 'active' : 'inactive')}</span></div><div class=note>${esc(e.phone)} · ${M(e.salary)} · ${D(e.join)}${e.exit ? ' → ' + D(e.exit) : ''}</div></div>`).join('');
+
+  const q = empSearch.trim().toLowerCase();
+  const filtered = S.emps.filter(e => {
+    if (empFilter === 'active' && !e.active) return false;
+    if (empFilter === 'inactive' && e.active) return false;
+    if (q && !e.name.toLowerCase().includes(q) && !(e.phone || '').includes(q)) return false;
+    return true;
+  });
+
+  return `
+    <div class=row>
+      <button class=b style="margin-top:0" onclick="sel='new';render()">+ ${t('add')}</button>
+      <button class="b s" style="margin-top:0" onclick="ov='imp';render()">${t('import_btn')}</button>
+    </div>
+    <input type=search placeholder="${t('search_emp')}" value="${esc(empSearch)}" oninput="empSearch=this.value;render()" style="margin-top:10px">
+    <div class=seg style="margin-bottom:10px">
+      ${[['active', 'filter_act'], ['inactive', 'filter_inact'], ['all', 'filter_all']].map(([k, l]) => `<button class="${empFilter == k ? 'on' : ''}" onclick="empFilter='${k}';render()">${t(l)}</button>`).join('')}
+    </div>
+    <div class=card style="padding:0">
+      <div class=scroll>
+        <table class=g>
+          <tr>
+            <th>${t('name')}</th>
+            <th>${t('salary')}</th>
+            <th>${t('join')}</th>
+            <th>${t('balance')}</th>
+            <th>${t('monthlyDed')}</th>
+            <th>${t('status')}</th>
+            <th></th>
+          </tr>
+          ${filtered.map(e => {
+            const b = bal(e.id);
+            return `<tr onclick="sel='${e.id}';render()" style="cursor:pointer">
+              <td><b>${esc(e.name)}</b><br><small class=note>${esc(e.phone || '—')}</small></td>
+              <td><b>${M(e.salary)}</b></td>
+              <td>${D(e.join)}${e.exit ? `<br><small class=bad>→ ${D(e.exit)}</small>` : ''}</td>
+              <td class="${b > 0 ? 'wn' : ''}"><b>${b > 0 ? M(b) : '—'}</b></td>
+              <td>${(e.ded || 0) > 0 ? M(e.ded) : '—'}</td>
+              <td><span class="pill ${e.active ? 'pill-ok' : 'pill-bad'}">${t(e.active ? 'active' : 'inactive')}</span></td>
+              <td><button class="b s sm">${t('edit_emp')}</button></td>
+            </tr>`;
+          }).join('') || `<tr><td colspan=7 class=note style="text-align:center;padding:16px">${t('noemp')}</td></tr>`}
+        </table>
+      </div>
+    </div>`;
 }
 
 function saveE() {
   const n = $('#en').value.trim(), s = r2(+$('#es').value), ph = $('#ep').value.trim();
+  const dedVal = r2(Math.max(+$('#ed').value || 0, 0));
   if (!n || !(s > 0)) return alert(t('req'));
   const dup = S.emps.find(x => x.id !== sel && (x.name.toLowerCase() === n.toLowerCase() || (ph && x.phone && x.phone.replace(/\D/g, '') === ph.replace(/\D/g, ''))));
   if (dup) return alert(t('dup_emp'));
@@ -517,7 +719,7 @@ function saveE() {
   const active = $('#ea').value == '1';
 
   if (sel == 'new') {
-    S.emps.push({ id: uid(), name: n, phone: ph, join: joinD, exit: exitD, salary: s, active, ded: 0, salHist: [{ d: joinD, s }] });
+    S.emps.push({ id: uid(), name: n, phone: ph, join: joinD, exit: exitD, salary: s, active, ded: dedVal, salHist: [{ d: joinD, s }] });
   } else {
     const emp = S.emps.find(x => x.id == sel);
     const effDate = ($('#ese') && $('#ese').value) ? $('#ese').value : td();
@@ -527,7 +729,10 @@ function saveE() {
       if (idx >= 0) emp.salHist[idx].s = s;
       else emp.salHist.push({ d: effDate, s });
     }
-    Object.assign(emp, { name: n, phone: ph, join: joinD, exit: exitD, salary: s, active });
+    if (dedVal !== (emp.ded || 0)) {
+      S.led.push({ id: uid(), emp: emp.id, d: td(), k: 'dch', a: 0, n: N(emp.ded || 0) + ' → ' + N(dedVal) });
+    }
+    Object.assign(emp, { name: n, phone: ph, join: joinD, exit: exitD, salary: s, ded: dedVal, active });
   }
   lg('emp ' + n);
   sel = null;
@@ -666,8 +871,8 @@ function vPm() {
 
 function slipH(e, m) {
   const c = calc(e, m);
-  const R = [['salary', M(e.salary)], ['rate', M(c.rate)], ['days', N(c.wk)], ['paidSun', N(c.sn)], ['sunWork', N(c.xs)], ['gross', M(c.gross)], ['bonus', M(c.cp)], ['ded', M(-c.ded)], ['paid', M(-c.paid)]];
-  return `<h2>${t('payslip')} · ${MY(m)}</h2><p><b>${esc(e.name)}</b> ${esc(e.phone)}</p>${R.map(([k, x]) => `<div class=kv><span>${t(k)}</span><span>${x}</span></div>`).join('')}<div class=kv><b>${t('net')}</b><b>${M(c.net)}</b></div>`;
+  const R = [['salary', M(e.salary)], ['rate', M(c.rate)], ['days', N(c.wk)], ['absent_days', N(c.absDays)], ['paidSun', N(c.sn)], ['sunWork', N(c.xs)], ['gross', M(c.gross)], ['bonus', M(c.cp)], ['ded', M(-c.ded)], ['paid', M(-c.paid)]];
+  return `<h2>${t('payslip')} · ${MY(m)}</h2><p><b>${esc(e.name)}</b> ${esc(e.phone || '')}</p>${R.map(([k, x]) => `<div class=kv><span>${t(k)}</span><span>${x}</span></div>`).join('')}<div class=kv style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px;font-size:18px"><b>${t('net')}</b><b>${M(c.net)}</b></div>`;
 }
 
 function sumH() {
@@ -795,6 +1000,7 @@ async function doLogin() {
     S.lang[role] = L;
     v = 'att';
     sel = null;
+    payEmpId = null;
     busy = 0;
     render();
     startPoll();
@@ -804,7 +1010,7 @@ async function doLogin() {
     alert(t('neterr'));
   }
 }
-const go = k => { v = k; sel = null; ov = null; render(); };
+const go = k => { v = k; sel = null; ov = null; payEmpId = null; render(); };
 function render() {
   document.documentElement.lang = L;
   let h;
@@ -819,7 +1025,7 @@ function render() {
     if (ov) {
       const e = S.emps.find(x => x.id == sel);
       const b = ov == 'set' ? setH() : ov == 'slip' ? slipH(e, ym) : ov == 'sum' ? sumH() : ov == 'cb' ? cbH() : ov == 'dash' ? dashH() : ov == 'imp' ? impH() : ov == 'ot' ? otH(e) : payForm(sel);
-      h += `<div class=sheet>${b}${ov == 'slip' || ov == 'sum' ? `<button class="b np" onclick="window.print()">${t('print')}</button>` : ''}${ov != 'set' && ov != 'cb' && ov != 'dash' ? `<button class="b s np" onclick="ov=null;render()">${t('close')}</button>` : ''}</div>`;
+      h += `<div class=sheet><div class=sheet-inner>${b}${ov == 'slip' || ov == 'sum' ? `<button class="b np" onclick="window.print()">${t('print')}</button>` : ''}${ov != 'set' && ov != 'cb' && ov != 'dash' ? `<button class="b s np" onclick="ov=null;render()">${t('close')}</button>` : ''}</div></div>`;
     }
   }
   $('#app').innerHTML = h;

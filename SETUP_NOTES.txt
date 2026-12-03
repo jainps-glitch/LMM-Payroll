@@ -1,0 +1,15 @@
+ANIL PLASTICS — PAYROLL & ATTENDANCE SYSTEM (v2)
+==============================================
+Ready-to-use package (no coding required).
+
+WHAT'S NEW IN THIS PACKAGE:
+1. Per-Employee Advance Deduction Box on Payroll Screen:
+   - Displays each employee's current Advance Balance right inside their monthly payroll card.
+   - Lets you type the exact amount to deduct for that month for each employee (capped automatically at their advance balance) and immediately updates Net Payable and Remaining Advance.
+2. One-Click Excel Download (.xls):
+   - Added "Download Excel (.xls)" button on the Payroll screen and inside Monthly Summary.
+   - Exports a formatted Excel spreadsheet with all columns: Employee Name, Monthly Salary, Per-Day Rate, Weekday Days, Paid Sundays, Sunday Worked, Total Days, Gross, Overtime/Extras, Advance Balance, Advance Deducted, Already Paid, Net Payable, and Totals.
+
+HOW TO UPDATE YOUR EXISTING SETUP:
+1. GitHub: Open your GitHub repository -> click "Add file" -> "Upload files" -> drag and drop the new "index.html" -> click "Commit changes". (Wait 1-2 minutes and refresh your app link).
+2. Google Apps Script: Your existing "Code.gs" already supports this update, or you can paste the included "Code.gs" to stay completely in sync.

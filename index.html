@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.json">
+<title>Anil Plastics — Payroll</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1c1c1a;--mut:#6b6b66;--card:#fff;--bd:#e3e2dc;--ac:#1f6f5c;--on:#fff;--bad:#b3261e;--wn:#9a6700;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--fg:#eeeee9;--mut:#9a9a93;--card:#1f1f1d;--bd:#34342f;--ac:#4fb59b;--on:#0b0b0a;--bad:#ff8a80;--wn:#e3b341;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--fg:#eeeee9;--mut:#9a9a93;--card:#1f1f1d;--bd:#34342f;--ac:#4fb59b;--on:#0b0b0a;--bad:#ff8a80;--wn:#e3b341;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{padding:12px 12px 96px;max-width:560px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:12px;max-width:560px;margin:auto}h1,h2{margin:0;font-size:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}label{display:block;color:var(--mut);font-size:13px;margin:8px 0}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);margin-top:4px}
+.b{width:100%;min-height:52px;margin:8px 0 0;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:600 16px inherit;font-family:inherit}.b.s{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.sm{width:auto;min-height:36px;padding:0 10px}
+.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;min-height:48px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);font:inherit}.seg .on{background:var(--ac);color:var(--on);border-color:var(--ac)}.seg .on.A{background:var(--bad);border-color:var(--bad)}.seg .on.L{background:var(--wn);border-color:var(--wn)}
+.row{display:flex;gap:8px}.row>*{flex:1}.row .b{margin-top:4px;flex:0 0 auto;width:auto;padding:0 14px}.note{color:var(--mut)}.big{font-size:22px;font-weight:700;margin:8px 0}.bad{color:var(--bad)}.wn{color:var(--wn)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}nav button{flex:1;min-height:60px;border:0;background:none;color:var(--mut);font:inherit;font-size:13px}nav .on{color:var(--ac);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}.g td,.g th{border-bottom:1px solid var(--bd);padding:6px;text-align:left;font-size:13px;white-space:nowrap}.su{background:var(--bd)}.rv{opacity:.5;text-decoration:line-through}
+.kv{display:flex;justify-content:space-between;padding:3px 0;align-items:center}.lg{max-width:360px;margin:10vh auto;padding:16px}.sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.stat-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}.stat-val{font-size:18px;font-weight:700;margin-top:4px}
+.tag{display:inline-block;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:600;text-transform:uppercase}.tag-admin{background:var(--ac);color:var(--on)}.tag-staff{background:var(--bd);color:var(--fg)}
+.ded-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px;margin:8px 0}
+.ded-box input{min-height:38px;padding:6px 8px;width:120px;margin-top:0;text-align:right;font-weight:600}
+@media print{.np,nav,header,main{display:none!important}.sheet{position:static;background:#fff;color:#000}}
+</style></head><body><div id="app"></div>
+<script>
+/* ===== Configuration: Paste your Google Apps Script Web App URL here OR configure via UI ===== */
+const DEFAULT_API_URL = "";
+
+/* ===== Translations ===== */
+const LN={en:'English',hi:'हिन्दी'};
+const T={
+en:{app:'Anil Plastics Payroll',admin:'Admin',staff:'Staff',pin:'PIN',login:'Log in',logout:'Log out',wrong:'Wrong PIN',att:'Attendance',payroll:'Payroll',adv:'Advances',emps:'Employees',pm:'Payments',settings:'Settings',pres:'Present',half:'Half-day',abs:'Absent',late:'Late (>11:30)',lP:'P',lH:'H',lA:'A',grid:'Monthly grid',list:'Daily list',sunday:'Sunday: paid weekly off. Marking Present gives 1 extra day.',locked:'This date or month is locked.',noemp:'No employees for this date.',date:'Date',name:'Name',phone:'Phone',join:'Joining date',exit:'Exit date (optional)',salEff:'Salary effective from',salary:'Monthly salary',status:'Status',active:'Active',inactive:'Inactive',add:'Add',save:'Save',cancel:'Cancel',req:'Please fill the required fields.',amount:'Amount',note:'Note',mode:'Mode',cash:'Cash',bank:'Bank',upi:'UPI',type:'Type',ty_salary:'Salary',ty_part:'Part-payment',ty_adv:'Advance',ty_other:'Other',forMonth:'For month',saved:'Saved',recent:'Recent payments',balance:'Outstanding balance',monthlyDed:'Monthly deduction',onetime:'One-time deduction',k_adv:'Advance',k_open:'Opening balance',k_ded:'Deduction',k_dch:'Deduction changed',k_one:'One-time set',k_rev:'Reversal',days:'Weekday days earned',paidSun:'Paid Sundays',sunWork:'Sunday worked',rate:'Per-day rate',gross:'Gross',bonus:'Overtime / Extras',ded:'Advance deduction',paid:'Salary already paid',net:'Net payable',overdue:'Overdue by {0} days',dueIn:'Due in {0} days',dueOn:'Due {0}',settled:'Settled',finalize:'Finalize month',finalized:'Finalized',reopen:'Reopen month',confirmFin:'Lock this month and post advance deductions?',payslip:'Payslip',summary:'Monthly summary',print:'Print / PDF',excel:'Download Excel (.xls)',total:'Total',flag:'Deduction exceeds net salary',lim:'Staff can edit last N days',div:'Per-day divisor',d_cal:'Calendar days',d_30:'30 days',d_work:'Working days (no Sundays)',pinA:'Admin PIN',pinS:'Staff PIN',backup:'Copy backup',restore:'Restore from pasted backup',copied:'Backup copied',restored:'Restored',close:'Close',lang:'Language',ledger:'Ledger',balCol:'Balance',reverse:'Reverse',confirmRev:'Reverse this entry?',month:'Month',days_n:'Days',ok:'OK',neterr:'Cannot reach the server. Check internet or Server URL.',nosave:'Warning: data could not be saved! Take a backup.',cb:'Cash book',from:'From',to:'To',out:'Total paid out',inn:'Total received back',netOut:'Net paid out',nomode:'Mode not recorded',noTx:'No transactions',k_advrev:'Advance reversal',
+import_btn:'+ Import CSV',import_title:'Import Employees',import_help:'Format per line: Name, Monthly Salary, Joining Date (YYYY-MM-DD), Phone (optional)',import_paste:'Paste CSV or Excel rows here:',import_or:'or choose a CSV file:',import_run:'Import Now',import_done:'Imported {0} new, skipped {1} duplicates.',dash:'Activity Dashboard',all:'All',by:'By',action:'Action',att_today:'Today Attended',total_emp:'Active Employees',unmarked:'Unmarked',cash_adv_only:'Staff can record advances only via Cash.',mark_all_p:'Mark All Present',mark_all_done:'All active employees marked Present for this day.',no_adv_emps:'No employees with outstanding advance balance.',api_url:'Google Apps Script Web App URL',save_url:'Connect Server',change_url:'Change Server URL',dup_emp:'An employee with this name or phone already exists.',ot_add:'+ Overtime / Extra',ot_title:'Overtime / Extras',shift_info:'Shift: 11:00 AM – 8:30 PM (30m grace; Late does not deduct half-day)',adv_bal_short:'Advance Bal',ded_this_mo:'Deduct from Advance',rem_adv:'Remaining Advance'},
+hi:{app:'अनिल प्लास्टिक्स वेतन',admin:'एडमिन',staff:'स्टाफ',pin:'पिन',login:'लॉग इन',logout:'लॉग आउट',wrong:'गलत पिन',att:'उपस्थिति',payroll:'पेरोल',adv:'अग्रिम',emps:'कर्मचारी',pm:'भुगतान',settings:'सेटिंग्स',pres:'उपस्थित',half:'आधा दिन',abs:'अनुपस्थित',late:'देर (>11:30)',lP:'उ',lH:'आ',lA:'अ',grid:'मासिक ग्रिड',list:'दैनिक सूची',sunday:'रविवार: सवेतन अवकाश। उपस्थित करने पर 1 अतिरिक्त दिन मिलेगा।',locked:'यह तारीख या माह लॉक है।',noemp:'इस तारीख के लिए कोई कर्मचारी नहीं।',date:'तारीख',name:'नाम',phone:'फ़ोन',join:'नियुक्ति तिथि',exit:'छोड़ने की तिथि (वैकल्पिक)',salEff:'वेतन प्रभावी तिथि',salary:'मासिक वेतन',status:'स्थिति',active:'सक्रिय',inactive:'निष्क्रिय',add:'जोड़ें',save:'सहेजें',cancel:'रद्द करें',req:'कृपया आवश्यक जानकारी भरें।',amount:'राशि',note:'टिप्पणी',mode:'माध्यम',cash:'नकद',bank:'बैंक',upi:'यूपीआई',type:'प्रकार',ty_salary:'वेतन',ty_part:'आंशिक भुगतान',ty_adv:'अग्रिम',ty_other:'अन्य',forMonth:'किस माह के लिए',saved:'सहेजा गया',recent:'हाल के भुगतान',balance:'बकाया शेष',monthlyDed:'मासिक कटौती',onetime:'एकमुश्त कटौती',k_adv:'अग्रिम',k_open:'प्रारंभिक शेष',k_ded:'कटौती',k_dch:'कटौती बदली',k_one:'एकमुश्त तय',k_rev:'उलट प्रविष्टि',days:'कार्यदिवस अर्जित',paidSun:'सवेतन रविवार',sunWork:'रविवार कार्य',rate:'प्रतिदिन दर',gross:'कुल वेतन',bonus:'ओवरटाइम / अतिरिक्त',ded:'अग्रिम कटौती',paid:'पहले दिया गया वेतन',net:'देय राशि',overdue:'{0} दिन विलंब',dueIn:'{0} दिन में देय',dueOn:'देय तिथि {0}',settled:'चुकता',finalize:'माह अंतिम करें',finalized:'अंतिम किया गया',reopen:'माह फिर खोलें',confirmFin:'माह लॉक करें और अग्रिम कटौती दर्ज करें?',payslip:'वेतन पर्ची',summary:'मासिक सारांश',print:'प्रिंट / पीडीएफ',excel:'एक्सेल डाउनलोड (.xls)',total:'कुल',flag:'कटौती शुद्ध वेतन से अधिक है',lim:'स्टाफ पिछले N दिन बदल सकता है',div:'प्रतिदिन भाजक',d_cal:'कैलेंडर दिन',d_30:'30 दिन',d_work:'कार्य दिवस (रविवार छोड़कर)',pinA:'एडमिन पिन',pinS:'स्टाफ पिन',backup:'बैकअप कॉपी करें',restore:'चिपकाए बैकअप से बहाल करें',copied:'बैकअप कॉपी हुआ',restored:'बहाल हुआ',close:'बंद करें',lang:'भाषा',ledger:'खाता',balCol:'शेष',reverse:'उलटें',confirmRev:'यह प्रविष्टि उलटें?',month:'माह',days_n:'दिन',ok:'ठीक है',neterr:'सर्वर से संपर्क नहीं हो पा रहा। इंटरनेट या सर्वर URL जाँचें।',nosave:'चेतावनी: डेटा सहेजा नहीं जा सका! बैकअप लें।',cb:'कैश बुक',from:'से',to:'तक',out:'कुल निकासी',inn:'कुल वापसी',netOut:'शुद्ध निकासी',nomode:'माध्यम दर्ज नहीं',noTx:'कोई लेन-देन नहीं',k_advrev:'अग्रिम उलट',
+import_btn:'+ सीएसवी आयात करें',import_title:'कर्मचारी सूची आयात करें',import_help:'प्रति पंक्ति प्रारूप: नाम, मासिक वेतन, नियुक्ति तिथि (YYYY-MM-DD), फोन (वैकल्पिक)',import_paste:'यहाँ CSV या Excel पंक्तियाँ चिपकाएँ:',import_or:'या CSV फ़ाइल चुनें:',import_run:'अभी आयात करें',import_done:'{0} नए आयात किए गए, {1} डुप्लिकेट छोड़े गए।',dash:'गतिविधि डैशबोर्ड',all:'सभी',by:'द्वारा',action:'गतिविधि',att_today:'आज उपस्थिति',total_emp:'सक्रिय कर्मचारी',unmarked:'अचिह्नित',cash_adv_only:'स्टाफ केवल नकद में अग्रिम दर्ज कर सकता है।',mark_all_p:'सभी को उपस्थित दर्ज करें',mark_all_done:'इस दिन सभी सक्रिय कर्मचारियों को उपस्थित दर्ज कर दिया गया है।',no_adv_emps:'किसी कर्मचारी का अग्रिम बकाया नहीं है।',api_url:'Google Apps Script Web App URL',save_url:'सर्वर जोड़ें',change_url:'सर्वर URL बदलें',dup_emp:'इस नाम या फ़ोन वाला कर्मचारी पहले से मौजूद है।',ot_add:'+ ओवरटाइम / अतिरिक्त',ot_title:'ओवरटाइम / अतिरिक्त',shift_info:'समय: सुबह 11:00 – रात 8:30 (30 मिनट छूट; देर से आने पर आधा दिन नहीं कटता)',adv_bal_short:'अग्रिम शेष',ded_this_mo:'अग्रिम से कटौती',rem_adv:'शेष अग्रिम'}};
+
+/* ===== helpers & Bridge ===== */
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5),r2=x=>Math.round(x*100)/100;
+const td=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S,L='en',role=null,lr='admin',v='att',sel=null,ad=td(),grid=0,ov=null,API_URL=DEFAULT_API_URL;
+try{L=localStorage.getItem('pl_lang')||'en';API_URL=localStorage.getItem('pl_api_url')||DEFAULT_API_URL}catch(e){}
+
+const t=(k,...a)=>(T[L][k]??T.en[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const loc=()=>L=='hi'?'hi-IN':'en-IN';
+const M=x=>new Intl.NumberFormat(loc(),{style:'currency',currency:'INR',maximumFractionDigits:2}).format(x||0);
+const N=x=>new Intl.NumberFormat(loc(),{maximumFractionDigits:2}).format(x||0);
+const D=s=>s?new Intl.DateTimeFormat(loc(),{day:'2-digit',month:'short',year:'numeric'}).format(new Date(s+'T00:00:00')):'';
+const MY=s=>new Intl.DateTimeFormat(loc(),{month:'long',year:'numeric'}).format(new Date(s+'-01T00:00:00'));
+let ym=(()=>{const n=new Date(),p=n.getDate()<=5?new Date(n.getFullYear(),n.getMonth()-1,1):n;return p.getFullYear()+'-'+pad(p.getMonth()+1)})();
+const DEF=()=>({set:{lim:3,div:'cal',pin:{admin:'1234',staff:'0000'}},emps:[],att:{},led:[],one:{},pays:[],fin:{},comp:{},log:[],lang:{}});
+function norm(o){
+  const d=DEF();o=o&&typeof o=='object'?o:{};
+  const lim=(o.set&&o.set.lim!==undefined&&o.set.lim!==null)?o.set.lim:3;
+  return {...d,...o,set:{...d.set,...(o.set||{}),lim,pin:{...d.set.pin,...((o.set||{}).pin||{})}}};
+}
+function load(){S=norm(null)}
+let ver=0,cred=null,PA={},PP=[],pt,tmr,sav=0,dirty=0,busy=0;
+
+const api = async (fn, ...args) => {
+  if (typeof google !== 'undefined' && google.script && google.script.run) {
+    return new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
+  }
+  if (!API_URL) throw new Error('NO_URL');
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn, args })
+  });
+  if (!res.ok) throw new Error('HTTP_' + res.status);
+  return await res.json();
+};
+
+function save(){dirty=1;clearTimeout(tmr);tmr=setTimeout(push,500)}
+async function push(){if(!cred)return;if(sav){tmr=setTimeout(push,700);return}sav=1;dirty=0;const a=PA,p=PP,sp=cred.role=='admin'?String(S.set.pin.admin):cred.pin;PA={};PP=[];
+try{const r=await api('save',cred.role,cred.pin,ver,cred.role=='admin'?JSON.parse(JSON.stringify(S)):null,a,p);if(!r.ok)throw 0;ver=r.ver;cred.pin=sp;if(!dirty)S=norm(r.state)}
+catch(e){PA={...a,...PA};PP=p.concat(PP);toast(t('nosave'));tmr=setTimeout(push,5000)}finally{sav=0}}
+function startPoll(){clearInterval(pt);pt=setInterval(async()=>{if(!cred||sav||dirty||Object.keys(PA).length||PP.length)return;try{const r=await api('pull',cred.role,cred.pin,ver);if(r.ok&&r.ver!=ver&&r.state&&!dirty){S=norm(r.state);ver=r.ver;const ae=document.activeElement;if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))&&!sel&&(!ov||ov=='cb'||ov=='sum'||ov=='dash')&&v!='pm')render()}}catch(e){}},15000)}
+function logout(){role=null;cred=null;ov=null;S=norm(null);clearInterval(pt);render()}
+const lg=m=>S.log.push({at:Date.now(),by:role,m});
+function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;background:var(--fg);color:var(--bg);padding:14px;border-radius:12px;z-index:20;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+function ask(m,f){const d=document.createElement('div');d.className='sheet';d.style.zIndex=9;d.innerHTML=`<p class=big>${esc(m)}</p><button class=b id=y>${t('ok')}</button><button class="b s" id=n>${t('cancel')}</button>`;document.body.appendChild(d);d.querySelector('#y').onclick=()=>{d.remove();f()};d.querySelector('#n').onclick=()=>d.remove()}
+window.alert=m=>toast(m);
+const seg=(items,cur,fn)=>`<div class=seg>${items.map(([k,l])=>`<button class="${cur==k?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`;
+
+/* ===== Payroll Calculation Engine (Audited & Rectified) ===== */
+const bal = id => r2(S.led.filter(x => x.emp == id).reduce((s, x) => s + x.a, 0));
+
+function salOnDate(e, dt) {
+  if (!e.salHist || !e.salHist.length) return +e.salary || 0;
+  let s = +e.salary || 0;
+  const sorted = e.salHist.slice().sort((a, b) => a.d < b.d ? -1 : 1);
+  for (const h of sorted) {
+    if (h.d <= dt) s = +h.s;
+  }
+  return s;
+}
+
+function calc(e, m) {
+  const [y, mo] = m.split('-').map(Number);
+  const n = new Date(y, mo, 0).getDate();
+  const paid = r2(S.pays.filter(p => p.emp == e.id && p.mo == m && p.ty !== 'adv' && !p.rv).reduce((s, p) => s + p.a, 0));
+  const f = (S.fin[m] || {}).rows?.[e.id];
+  const b = Math.max(bal(e.id), 0);
+  if (f) {
+    return { ...f, advBal: b, paid, net: r2(f.gross + f.cp - f.ded - paid) };
+  }
+
+  let wd = 0;
+  for (let d = 1; d <= n; d++) {
+    if (new Date(y, mo - 1, d).getDay() !== 0) wd++;
+  }
+  const dv = S.set.div == '30' ? 30 : S.set.div == 'work' ? wd : n;
+
+  let wk = 0, sn = 0, xs = 0, grossRaw = 0;
+  const sunDates = [];
+
+  for (let d = 1; d <= n; d++) {
+    const k = m + '-' + pad(d);
+    const w = new Date(y, mo - 1, d).getDay();
+    if (k < e.join || (e.exit && k > e.exit)) continue;
+
+    const daySal = salOnDate(e, k);
+    const dayRate = daySal / dv;
+    const a = S.att[e.id + '|' + k];
+    const x = a ? ({ P: 1, H: 0.5 }[a.s] || 0) : 0;
+
+    if (w !== 0) {
+      wk += x;
+      grossRaw += dayRate * x;
+    } else {
+      sunDates.push({ k, dayRate, x });
+    }
+  }
+
+  const hasWorkedInMonth = (wk > 0 || sunDates.some(s => s.x > 0));
+  sunDates.forEach(s => {
+    if (hasWorkedInMonth) {
+      sn += 1;
+      grossRaw += s.dayRate;
+    }
+    if (s.x > 0) {
+      xs += s.x;
+      grossRaw += s.dayRate * s.x;
+    }
+  });
+
+  const endSal = salOnDate(e, m + '-' + pad(n));
+  const rate = r2(endSal / dv);
+  const days = r2(wk + sn + xs);
+  const gross = r2(grossRaw);
+  const cp = r2((S.comp[e.id + '|' + m] || []).reduce((s, c) => s + c.a, 0));
+
+  // If admin explicitly entered a custom deduction for this employee & month in S.one, use it; otherwise use scheduled monthly deduction
+  const key = e.id + '|' + m;
+  const hasCustom = Object.prototype.hasOwnProperty.call(S.one, key);
+  const requestedDed = hasCustom ? Math.max(+S.one[key] || 0, 0) : Math.max(e.ded || 0, 0);
+  const ded = r2(Math.min(requestedDed, b));
+
+  return {
+    rate,
+    wk: r2(wk),
+    sn: r2(sn),
+    xs: r2(xs),
+    days,
+    gross,
+    cp,
+    advBal: b,
+    ded,
+    paid,
+    net: r2(gross + cp - ded - paid),
+    flag: ded > (gross + cp)
+  };
+}
+
+/* ===== Attendance View ===== */
+function minStaffDate() {
+  const lim = (S.set.lim !== undefined && S.set.lim !== null) ? Math.max(0, +S.set.lim) : 3;
+  const d = new Date();
+  d.setDate(d.getDate() - lim);
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+const canEdit = d => {
+  if (S.fin[d.slice(0, 7)]) return false;
+  if (role == 'admin') return true;
+  const lim = (S.set.lim !== undefined && S.set.lim !== null) ? Math.max(0, +S.set.lim) : 3;
+  const df = Math.round((new Date(td() + 'T00:00:00') - new Date(d + 'T00:00:00')) / 864e5);
+  return df >= 0 && df <= lim;
+};
+
+function vAtt() {
+  const sun = new Date(ad + 'T00:00:00').getDay() == 0;
+  const es = S.emps.filter(e => e.active && e.join <= ad && (!e.exit || e.exit >= ad));
+  const minAttr = role == 'admin' ? '' : `min="${minStaffDate()}" max="${td()}"`;
+  let h = `<div class=row><input type=date value="${ad}" ${minAttr} onchange="ad=this.value||td();render()"><button class="b s" onclick="grid=!grid;render()">${t(grid ? 'list' : 'grid')}</button></div>`;
+  if (grid) return h + gridH();
+  h += `<p class=note style="font-size:12px;margin:6px 0">${t('shift_info')}</p>`;
+  if (sun) h += `<p class=note>${t('sunday')}</p>`;
+  if (es.length && canEdit(ad)) {
+    h += `<button class="b s" style="margin-bottom:8px" onclick="markAllP()">${t('mark_all_p')}</button>`;
+  }
+  return h + (es.map(e => {
+    const rec = S.att[e.id + '|' + ad] || {};
+    const a = rec.s;
+    const isLate = !!rec.late;
+    return `<div class=card><div class=kv><b>${esc(e.name)}</b>${isLate ? `<span class=wn style="font-size:12px;font-weight:600">⏰ ${t('late')}</span>` : ''}</div><div class=seg>${['P', 'H', 'A'].map(s => `<button class="${a == s ? 'on ' + s : ''}" onclick="mark('${e.id}','${s}')">${t({ P: 'pres', H: 'half', A: 'abs' }[s])}</button>`).join('')}${a == 'P' ? `<button class="${isLate ? 'on L' : ''}" onclick="toggleLate('${e.id}')">${t('late')}</button>` : ''}</div></div>`;
+  }).join('') || `<p class=note>${t('noemp')}</p>`);
+}
+
+function markAllP() {
+  if (!canEdit(ad)) return alert(t('locked'));
+  const es = S.emps.filter(e => e.active && e.join <= ad && (!e.exit || e.exit >= ad));
+  if (!es.length) return;
+  es.forEach(e => {
+    const k = e.id + '|' + ad;
+    const prev = S.att[k] || {};
+    S.att[k] = { s: 'P', late: !!prev.late, src: 'manual', by: role, at: Date.now() };
+    PA[k] = S.att[k];
+  });
+  lg('mark_all_p ' + ad);
+  save();
+  toast(t('mark_all_done'));
+  render();
+}
+
+function gridH() {
+  const m = ad.slice(0, 7), [y, mo] = m.split('-').map(Number), n = new Date(y, mo, 0).getDate(), R = [...Array(n).keys()];
+  const sc = i => new Date(y, mo - 1, i + 1).getDay() ? '' : 'su';
+  const empsInMonth = S.emps.filter(e => e.active || Object.keys(S.att).some(k => k.startsWith(e.id + '|' + m)));
+  return `<div class=scroll><table class=g><tr><th>${MY(m)}</th>${R.map(i => `<th class="${sc(i)}">${N(i + 1)}</th>`).join('')}</tr>${empsInMonth.map(e => `<tr><th>${esc(e.name)}</th>${R.map(i => {
+    const a = S.att[e.id + '|' + m + '-' + pad(i + 1)];
+    return `<td class="${sc(i)}">${a && a.s ? t('l' + a.s) + (a.late ? '*' : '') : ''}</td>`;
+  }).join('')}</tr>`).join('')}</table></div>`;
+}
+
+function mark(id, s) {
+  if (!canEdit(ad)) return alert(t('locked'));
+  const k = id + '|' + ad, c = S.att[k];
+  const nextS = (c && c.s == s) ? '' : s;
+  S.att[k] = { s: nextS, late: nextS === 'P' ? !!(c && c.late) : false, src: 'manual', by: role, at: Date.now() };
+  PA[k] = S.att[k];
+  save();
+  render();
+}
+
+function toggleLate(id) {
+  if (!canEdit(ad)) return alert(t('locked'));
+  const k = id + '|' + ad, c = S.att[k];
+  if (!c || c.s !== 'P') return;
+  S.att[k] = { ...c, late: !c.late, by: role, at: Date.now() };
+  PA[k] = S.att[k];
+  save();
+  render();
+}
+
+/* ===== Payroll View (Per-Employee Advance Deduction Prompt + Excel Export) ===== */
+function eligibleForMonth(e, m) {
+  if (S.fin[m]?.rows?.[e.id]) return true;
+  if (e.join > m + '-31') return false;
+  if (e.exit && e.exit < m + '-01') return false;
+  if (e.active) return true;
+  const hasAtt = Object.keys(S.att).some(k => k.startsWith(e.id + '|' + m) && S.att[k].s);
+  const hasPay = S.pays.some(p => p.emp == e.id && p.mo == m && !p.rv);
+  return hasAtt || hasPay;
+}
+
+function setMonthAdvDed(empId, val) {
+  if (S.fin[ym]) return toast(t('locked'));
+  const b = Math.max(bal(empId), 0);
+  const cleanVal = r2(Math.min(Math.max(+val || 0, 0), b));
+  S.one[empId + '|' + ym] = cleanVal;
+  save();
+  render();
+}
+
+function vPay() {
+  const fz = S.fin[ym], [y, mo] = ym.split('-').map(Number);
+  const due = (y + (mo == 12)) + '-' + pad(mo % 12 + 1) + '-05';
+  const dd = Math.round((new Date(due + 'T00:00:00') - new Date(td() + 'T00:00:00')) / 864e5);
+  const es = S.emps.filter(e => eligibleForMonth(e, ym));
+  const cs = es.map(e => [e, calc(e, ym)]);
+  const tot = r2(cs.reduce((s, [, c]) => s + c.net, 0));
+  const ind = tot <= 0 && es.length ? `<span>${t('settled')}</span>` : dd < 0 ? `<span class=bad>${t('overdue', N(-dd))}</span>` : `<span class=wn>${t('dueIn', N(dd))}</span>`;
+
+  return `<div class=card><input type=month value="${ym}" onchange="ym=this.value||ym;render()"><div class=kv><span>${t('dueOn', D(due))}</span>${ind}</div><div class=kv><b>${t('net')}</b><b>${M(tot)}</b></div>${fz ? `<button class="b s" onclick="reopen()">${t('reopen')}</button>` : `<button class=b onclick="fin()">${t('finalize')}</button>`}<div class=row style="margin-top:8px"><button class="b s" onclick="ov='sum';render()">${t('summary')}</button><button class="b s" onclick="exportPayrollExcel()">📥 ${t('excel')}</button></div></div>` +
+    cs.map(([e, c]) => {
+      const hasAdv = c.advBal > 0 || c.ded > 0;
+      const advSection = hasAdv ? `
+        <div class="ded-box">
+          <div class=kv><span class=note>${t('adv_bal_short')}:</span><b class=wn>${M(c.advBal)}</b></div>
+          <div class=kv style="margin-top:4px">
+            <span>${t('ded_this_mo')}:</span>
+            ${fz ? `<b>${M(c.ded)}</b>` : `<input type=number inputmode=decimal min=0 max="${c.advBal}" value="${c.ded}" onchange="setMonthAdvDed('${e.id}', this.value)">`}
+          </div>
+          <div class=kv style="margin-top:4px;font-size:12px"><span class=note>${t('rem_adv')}:</span><span class=note>${M(Math.max(0, r2(c.advBal - (fz ? 0 : c.ded))))}</span></div>
+        </div>` : '';
+
+      return `<div class=card><div class=kv><b>${esc(e.name)}</b>${!e.active ? `<span class=bad style="font-size:12px">${t('inactive')}</span>` : ''}</div>${c.flag ? `<div class=bad>⚠ ${t('flag')}</div>` : ''}<div class=kv><span>${t('days_n')}</span><span>${N(c.days)}</span></div><div class=kv><span>${t('gross')}</span><span>${M(c.gross + c.cp)}</span></div>${advSection}<div class=kv><span>${t('paid')}</span><span>${M(c.paid)}</span></div><div class=kv><b>${t('net')}</b><b>${M(c.net)}</b></div><div class=row><button class="b s" onclick="ov='slip';sel='${e.id}';render()">${t('payslip')}</button><button class="b s" onclick="ov='ot';sel='${e.id}';render()">${t('ot_add')}</button><button class="b s" onclick="ov='pay';sel='${e.id}';render()">+ ${t('pm')}</button></div></div>`;
+    }).join('');
+}
+
+function exportPayrollExcel() {
+  const cs = S.emps.filter(e => eligibleForMonth(e, ym)).map(e => [e, calc(e, ym)]);
+  if (!cs.length) return alert(t('noTx'));
+
+  const sumCol = fn => r2(cs.reduce((a, [e, c]) => a + fn(e, c), 0));
+  const rowsHtml = cs.map(([e, c], idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td>${esc(e.name)}</td>
+      <td>${esc(e.phone || '')}</td>
+      <td>${e.join || ''}</td>
+      <td style="text-align:right">${e.salary.toFixed(2)}</td>
+      <td style="text-align:right">${c.rate.toFixed(2)}</td>
+      <td style="text-align:right">${c.wk}</td>
+      <td style="text-align:right">${c.sn}</td>
+      <td style="text-align:right">${c.xs}</td>
+      <td style="text-align:right">${c.days}</td>
+      <td style="text-align:right">${c.gross.toFixed(2)}</td>
+      <td style="text-align:right">${c.cp.toFixed(2)}</td>
+      <td style="text-align:right">${c.advBal.toFixed(2)}</td>
+      <td style="text-align:right">${c.ded.toFixed(2)}</td>
+      <td style="text-align:right">${c.paid.toFixed(2)}</td>
+      <td style="text-align:right;font-weight:bold">${c.net.toFixed(2)}</td>
+    </tr>`).join('');
+
+  const htmlTable = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8"></head>
+    <body>
+      <table border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:11pt;">
+        <tr><th colspan="16" style="background:#1f6f5c;color:#ffffff;font-size:14pt;padding:8px;">ANIL PLASTICS — MONTHLY PAYROLL STATEMENT (${MY(ym).toUpperCase()})</th></tr>
+        <tr style="background:#e8f0ed;font-weight:bold;">
+          <th>S.No</th>
+          <th>Employee Name</th>
+          <th>Phone</th>
+          <th>Joining Date</th>
+          <th>Monthly Salary</th>
+          <th>Per-Day Rate</th>
+          <th>Weekday Days</th>
+          <th>Paid Sundays</th>
+          <th>Sunday Worked</th>
+          <th>Total Days</th>
+          <th>Gross Salary</th>
+          <th>Overtime / Extras</th>
+          <th>Advance Balance</th>
+          <th>Advance Deducted</th>
+          <th>Already Paid</th>
+          <th>Net Payable</th>
+        </tr>
+        ${rowsHtml}
+        <tr style="background:#f4f4f2;font-weight:bold;">
+          <td colspan="4">TOTAL</td>
+          <td style="text-align:right">${sumCol(e => e.salary).toFixed(2)}</td>
+          <td></td>
+          <td style="text-align:right">${sumCol((e, c) => c.wk)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.sn)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.xs)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.days)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.gross).toFixed(2)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.cp).toFixed(2)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.advBal).toFixed(2)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.ded).toFixed(2)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.paid).toFixed(2)}</td>
+          <td style="text-align:right">${sumCol((e, c) => c.net).toFixed(2)}</td>
+        </tr>
+      </table>
+    </body></html>`;
+
+  const blob = new Blob([htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Anil_Plastics_Payroll_${ym}.xls`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function otH(e) {
+  if (!e) return '';
+  const k = e.id + '|' + ym;
+  const list = S.comp[k] || [];
+  return `<h2>${t('ot_title')} · ${esc(e.name)} (${MY(ym)})</h2>
+  <div class=card><label>${t('amount')}<input id=ota type=number inputmode=decimal></label><label>${t('note')}<input id=otn placeholder="Overtime hours / bonus"></label><button class=b onclick="addOt('${e.id}')">${t('add')}</button></div>` +
+    list.map((c, idx) => `<div class=card><div class=kv><span>${esc(c.n || t('bonus'))}</span><b>${M(c.a)}</b></div>${!S.fin[ym] ? `<button class="b s sm" onclick="delOt('${e.id}',${idx})">✕</button>` : ''}</div>`).join('');
+}
+function addOt(empId) {
+  if (S.fin[ym]) return toast(t('locked'));
+  const a = +$('#ota').value;
+  if (!(a > 0)) return alert(t('req'));
+  const k = empId + '|' + ym;
+  (S.comp[k] = S.comp[k] || []).push({ a: r2(a), n: $('#otn').value.trim(), d: td() });
+  lg('ot ' + a);
+  save();
+  render();
+}
+function delOt(empId, idx) {
+  if (S.fin[ym]) return toast(t('locked'));
+  const k = empId + '|' + ym;
+  if (S.comp[k]) S.comp[k].splice(idx, 1);
+  save();
+  render();
+}
+
+function fin() { ask(t('confirmFin'), fin2); }
+function fin2() {
+  const rows = {};
+  S.emps.filter(e => eligibleForMonth(e, ym)).forEach(e => {
+    const c = calc(e, ym);
+    rows[e.id] = c;
+    if (c.ded > 0) S.led.push({ id: uid(), emp: e.id, d: td(), k: 'ded', a: -c.ded, mo: ym, n: '' });
+  });
+  S.fin[ym] = { at: Date.now(), rows };
+  lg('finalize ' + ym);
+  save();
+  render();
+}
+function reopen() {
+  S.led.filter(x => x.mo == ym && x.k == 'ded' && !x.rv).forEach(x => {
+    x.rv = 1;
+    S.led.push({ id: uid(), emp: x.emp, d: td(), k: 'rev', a: -x.a, mo: ym, n: '' });
+  });
+  delete S.fin[ym];
+  lg('reopen ' + ym);
+  save();
+  render();
+}
+
+/* ===== Advances View ===== */
+function vAdv() {
+  if (!sel) {
+    const advEmps = S.emps.filter(e => bal(e.id) > 0);
+    return (advEmps.map(e => `<div class=card onclick="sel='${e.id}';render()"><div class=kv><b>${esc(e.name)}</b><b>${M(bal(e.id))}</b></div><div class=note>${t('monthlyDed')}: ${M(e.ded || 0)}</div></div>`).join('')) || `<p class=note style="padding:16px 0;text-align:center">${t('no_adv_emps')}</p>`;
+  }
+  const e = S.emps.find(x => x.id == sel), cm = ym;
+  let b = 0;
+  const rows = S.led.filter(x => x.emp == sel).map(x => {
+    b = r2(b + x.a);
+    return `<tr class="${x.rv ? 'rv' : ''}"><td>${D(x.d)}</td><td>${t('k_' + x.k)}${x.mo ? ' ' + MY(x.mo) : ''}<br><small>${esc(x.n)}</small></td><td>${x.a ? N(x.a) : ''}</td><td>${N(b)}</td><td>${['adv', 'open', 'ded'].includes(x.k) && !x.rv ? `<button class="b s sm" onclick="rvs('${x.id}')">↺</button>` : ''}</td></tr>`;
+  }).join('');
+  return `<button class="b s" onclick="sel=null;render()">←</button><h2>${esc(e.name)}</h2><div class=big>${t('balance')}: ${M(bal(e.id))}</div><div class=card><label>${t('date')}<input id=a1 type=date value="${td()}"></label><label>${t('amount')}<input id=a2 type=number inputmode=decimal></label><select id=a3><option value=adv>${t('k_adv')}</option><option value=open>${t('k_open')}</option></select><label>${t('note')}<input id=a4></label><button class=b onclick="addAdv()">${t('add')}</button></div>
+  <div class=card><label>${t('monthlyDed')}<input id=md type=number inputmode=decimal value="${e.ded || 0}"></label><button class=b onclick="setDed()">${t('save')}</button><label>${t('month')}<input type=month value="${cm}" onchange="ym=this.value||ym;render()"></label><label>${t('onetime')} (${MY(cm)})<input id=ot type=number inputmode=decimal value="${S.one[e.id + '|' + cm] !== undefined ? S.one[e.id + '|' + cm] : ''}"></label><button class=b onclick="setOne()">${t('save')}</button></div>
+  <h2>${t('ledger')}</h2><div class=scroll><table class=g><tr><th>${t('date')}</th><th>${t('type')}</th><th>${t('amount')}</th><th>${t('balCol')}</th><th></th></tr>${rows}</table></div>`;
+}
+function addAdv() {
+  const a = r2(+$('#a2').value);
+  if (!(a > 0)) return alert(t('req'));
+  S.led.push({ id: uid(), emp: sel, d: $('#a1').value || td(), k: $('#a3').value, a, n: $('#a4').value });
+  lg('adv ' + a);
+  save();
+  render();
+}
+function setDed() {
+  const e = S.emps.find(x => x.id == sel), n = r2(Math.max(+$('#md').value || 0, 0));
+  if (n != (e.ded || 0)) {
+    S.led.push({ id: uid(), emp: sel, d: td(), k: 'dch', a: 0, n: N(e.ded || 0) + ' → ' + N(n) });
+    e.ded = n;
+    lg('ded ' + n);
+    save();
+  }
+  render();
+}
+function setOne() {
+  if (S.fin[ym]) return toast(t('locked'));
+  const raw = $('#ot').value.trim(), k = sel + '|' + ym;
+  if (raw === '') {
+    delete S.one[k];
+    save();
+    return render();
+  }
+  const n = r2(Math.max(+raw || 0, 0));
+  if (n !== S.one[k]) {
+    S.one[k] = n;
+    S.led.push({ id: uid(), emp: sel, d: td(), k: 'one', a: 0, mo: ym, n: N(n) });
+    lg('one ' + n);
+    save();
+  }
+  render();
+}
+function rvs(id) {
+  ask(t('confirmRev'), () => {
+    const x = S.led.find(y => y.id == id);
+    if (!x || x.rv) return;
+    x.rv = 1;
+    if (x.ref) {
+      const p = S.pays.find(y => y.id == x.ref);
+      if (p) p.rv = 1;
+    }
+    S.led.push({ id: uid(), emp: x.emp, d: td(), k: 'rev', a: -x.a, ref: id, n: t('k_' + x.k) });
+    lg('reverse ' + id);
+    save();
+    render();
+  });
+}
+
+/* ===== Employees View + Duplicate-Safe Import ===== */
+function vEmp() {
+  if (sel) {
+    const e = sel == 'new' ? {} : S.emps.find(x => x.id == sel);
+    return `<div class=card><label>${t('name')}<input id=en value="${esc(e.name)}"></label><label>${t('phone')}<input id=ep type=tel value="${esc(e.phone)}"></label><label>${t('join')}<input id=ej type=date value="${e.join || td()}"></label><label>${t('exit')}<input id=ex type=date value="${e.exit || ''}"></label><label>${t('salary')}<input id=es type=number inputmode=decimal value="${e.salary || ''}"></label>${sel != 'new' ? `<label>${t('salEff')}<input id=ese type=date value="${td()}"></label>` : ''}<label>${t('status')}<select id=ea><option value=1 ${e.active !== false ? 'selected' : ''}>${t('active')}</option><option value=0 ${e.active === false ? 'selected' : ''}>${t('inactive')}</option></select></label><button class=b onclick="saveE()">${t('save')}</button><button class="b s" onclick="sel=null;render()">${t('cancel')}</button></div>`;
+  }
+  return `<div class=row><button class=b onclick="sel='new';render()">+ ${t('add')}</button><button class="b s" onclick="ov='imp';render()">${t('import_btn')}</button></div>` +
+    S.emps.map(e => `<div class=card onclick="sel='${e.id}';render()"><div class=kv><b>${esc(e.name)}</b><span class="${e.active ? '' : 'bad'}">${t(e.active ? 'active' : 'inactive')}</span></div><div class=note>${esc(e.phone)} · ${M(e.salary)} · ${D(e.join)}${e.exit ? ' → ' + D(e.exit) : ''}</div></div>`).join('');
+}
+
+function saveE() {
+  const n = $('#en').value.trim(), s = r2(+$('#es').value), ph = $('#ep').value.trim();
+  if (!n || !(s > 0)) return alert(t('req'));
+  const dup = S.emps.find(x => x.id !== sel && (x.name.toLowerCase() === n.toLowerCase() || (ph && x.phone && x.phone.replace(/\D/g, '') === ph.replace(/\D/g, ''))));
+  if (dup) return alert(t('dup_emp'));
+
+  const joinD = $('#ej').value || td();
+  const exitD = $('#ex').value || '';
+  const active = $('#ea').value == '1';
+
+  if (sel == 'new') {
+    S.emps.push({ id: uid(), name: n, phone: ph, join: joinD, exit: exitD, salary: s, active, ded: 0, salHist: [{ d: joinD, s }] });
+  } else {
+    const emp = S.emps.find(x => x.id == sel);
+    const effDate = ($('#ese') && $('#ese').value) ? $('#ese').value : td();
+    emp.salHist = emp.salHist || [{ d: emp.join, s: emp.salary }];
+    if (s !== emp.salary) {
+      const idx = emp.salHist.findIndex(h => h.d === effDate);
+      if (idx >= 0) emp.salHist[idx].s = s;
+      else emp.salHist.push({ d: effDate, s });
+    }
+    Object.assign(emp, { name: n, phone: ph, join: joinD, exit: exitD, salary: s, active });
+  }
+  lg('emp ' + n);
+  sel = null;
+  save();
+  render();
+}
+
+function parseCleanDate(s) {
+  if (!s) return td();
+  s = s.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const p = s.split(/[\/\-\.]/);
+  if (p.length === 3) {
+    if (p[0].length === 4) return p[0] + '-' + pad(p[1]) + '-' + pad(p[2]);
+    if (p[2].length === 4) return p[2] + '-' + pad(p[1]) + '-' + pad(p[0]);
+  }
+  return td();
+}
+
+function runImport() {
+  const raw = $('#imp_text').value.trim();
+  if (!raw) return alert(t('req'));
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let count = 0, skipped = 0;
+  const existingNames = new Set(S.emps.map(e => e.name.toLowerCase()));
+  const existingPhones = new Set(S.emps.map(e => (e.phone || '').replace(/\D/g, '')).filter(Boolean));
+
+  lines.forEach((line, idx) => {
+    if (idx === 0 && /name|salary|join|वेतन/i.test(line)) return;
+    let parts = line.includes('\t') ? line.split('\t') : line.split(',');
+    parts = parts.map(p => p.trim().replace(/^["']|["']$/g, ''));
+    if (!parts[0]) return;
+    const name = parts[0];
+    const sal = r2(parseFloat((parts[1] || '').replace(/[^0-9.]/g, '')));
+    if (!name || isNaN(sal) || sal <= 0) return;
+    const jDate = parseCleanDate(parts[2]);
+    const phone = (parts[3] || '').replace(/[^0-9+]/g, '');
+    const cleanPh = phone.replace(/\D/g, '');
+
+    if (existingNames.has(name.toLowerCase()) || (cleanPh && existingPhones.has(cleanPh))) {
+      skipped++;
+      return;
+    }
+    existingNames.add(name.toLowerCase());
+    if (cleanPh) existingPhones.add(cleanPh);
+    S.emps.push({ id: uid(), name, salary: sal, join: jDate, exit: '', phone, active: true, ded: 0, salHist: [{ d: jDate, s: sal }] });
+    count++;
+  });
+
+  if (count > 0 || skipped > 0) {
+    if (count > 0) { lg('imported ' + count + ' emps'); save(); }
+    alert(t('import_done', count, skipped));
+    ov = null;
+    render();
+  } else {
+    alert(t('req'));
+  }
+}
+
+function handleFileImport(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => { $('#imp_text').value = ev.target.result; };
+  reader.readAsText(file);
+}
+
+function impH() {
+  return `<h2>${t('import_title')}</h2><p class=note>${t('import_help')}</p>
+  <div class=card><label>${t('import_or')}<input type=file accept=".csv,.txt" onchange="handleFileImport(event)"></label>
+  <label>${t('import_paste')}<textarea id=imp_text rows=7 placeholder="Ramesh Sharma, 15000, 2026-01-15, 9876543210&#10;Sunita Verma, 18000, 2026-03-01"></textarea></label>
+  <button class=b onclick="runImport()">${t('import_run')}</button>
+  <button class="b s" onclick="ov=null;render()">${t('cancel')}</button></div>`;
+}
+
+/* ===== Payments (Staff & Admin) ===== */
+function handlePayTypeChange() {
+  const pt = $('#pt').value;
+  const pmo = $('#pmo');
+  if (role === 'staff' && pt === 'adv') {
+    pmo.value = 'cash';
+    pmo.disabled = true;
+    $('#pmo_note').style.display = 'block';
+  } else {
+    pmo.disabled = false;
+    $('#pmo_note').style.display = 'none';
+  }
+}
+
+function payForm(pid) {
+  const isStaff = role === 'staff';
+  const typeOpts = isStaff ? ['salary', 'part', 'adv'] : ['salary', 'part', 'adv', 'other'];
+  const o = (a, f) => a.map(x => `<option value="${x}">${t(f + x)}</option>`).join('');
+  const minAttr = isStaff ? `min="${minStaffDate()}" max="${td()}"` : `max="${td()}"`;
+
+  return `<div class=card><select id=pe>${S.emps.filter(e => e.active).map(e => `<option value="${e.id}" ${e.id == pid ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select>
+  <label>${t('date')}<input id=pd type=date value="${td()}" ${minAttr}></label>
+  <label>${t('amount')}<input id=pa type=number inputmode=decimal></label>
+  <label>${t('type')}<select id=pt onchange="handlePayTypeChange()">${o(typeOpts, 'ty_')}</select></label>
+  <label>${t('mode')}<select id=pmo>${o(['cash', 'bank', 'upi'], '')}</select></label>
+  <small id=pmo_note class="note" style="display:none;color:var(--wn);">${t('cash_adv_only')}</small>
+  <label>${t('forMonth')}<input id=pm type=month value="${ym}"></label>
+  <label>${t('note')}<input id=pn></label>
+  <button class=b onclick="addPay()">${t('save')}</button></div>`;
+}
+
+function addPay() {
+  const a = r2(+$('#pa').value), e = $('#pe').value, ty = $('#pt').value;
+  const dVal = $('#pd').value || td(), moVal = $('#pm').value || ym;
+  let mode = $('#pmo').value;
+  if (role === 'staff' && ty === 'adv') mode = 'cash';
+  if (!e || !(a > 0)) return alert(t('req'));
+  if (role === 'staff' && (!canEdit(dVal) || S.fin[moVal])) return alert(t('locked'));
+
+  const pyId = uid();
+  const py = { id: pyId, emp: e, d: dVal, a, mode, ty, mo: moVal, n: $('#pn').value, by: role, src: 'manual' };
+  S.pays.push(py);
+  PP.push(py);
+
+  if (ty === 'adv') {
+    S.led.push({ id: uid(), emp: e, d: py.d, k: 'adv', a: py.a, n: py.n || t('ty_adv'), ref: pyId });
+  }
+
+  lg('pay ' + a + (ty === 'adv' ? ' (adv)' : ''));
+  save();
+  ov = null;
+  sel = null;
+  alert(t('saved'));
+  render();
+}
+
+function vPm() {
+  return payForm() + `<h2>${t('recent')}</h2>` +
+    S.pays.filter(p => !p.rv).slice(-10).reverse().map(p => `<div class=card><div class=kv><b>${esc((S.emps.find(e => e.id == p.emp) || {}).name)}</b><b>${M(p.a)}</b></div><div class=note>${D(p.d)} · ${t(p.mode)} · ${t('ty_' + p.ty)}</div></div>`).join('');
+}
+
+function slipH(e, m) {
+  const c = calc(e, m);
+  const R = [['salary', M(e.salary)], ['rate', M(c.rate)], ['days', N(c.wk)], ['paidSun', N(c.sn)], ['sunWork', N(c.xs)], ['gross', M(c.gross)], ['bonus', M(c.cp)], ['ded', M(-c.ded)], ['paid', M(-c.paid)]];
+  return `<h2>${t('payslip')} · ${MY(m)}</h2><p><b>${esc(e.name)}</b> ${esc(e.phone)}</p>${R.map(([k, x]) => `<div class=kv><span>${t(k)}</span><span>${x}</span></div>`).join('')}<div class=kv><b>${t('net')}</b><b>${M(c.net)}</b></div>`;
+}
+
+function sumH() {
+  const cs = S.emps.filter(e => eligibleForMonth(e, ym)).map(e => [e, calc(e, ym)]);
+  const s = k => r2(cs.reduce((a, [, c]) => a + (k == 'gross' ? c.gross + c.cp : c[k]), 0));
+  return `<h2>${t('summary')} · ${MY(ym)}</h2><div class=scroll><table class=g><tr><th>${t('name')}</th><th>${t('days_n')}</th><th>${t('gross')}</th><th>${t('ded')}</th><th>${t('paid')}</th><th>${t('net')}</th></tr>${cs.map(([e, c]) => `<tr><td>${esc(e.name)}</td><td>${N(c.days)}</td><td>${N(c.gross + c.cp)}</td><td>${N(c.ded)}</td><td>${N(c.paid)}</td><td>${N(c.net)}</td></tr>`).join('')}<tr><th>${t('total')}</th><th></th><th>${N(s('gross'))}</th><th>${N(s('ded'))}</th><th>${N(s('paid'))}</th><th>${N(s('net'))}</th></tr></table></div><button class="b s np" onclick="exportPayrollExcel()">📥 ${t('excel')}</button>`;
+}
+
+function setH() {
+  const a = role == 'admin', st = S.set;
+  return `<h2>${t('settings')}</h2><label>${t('lang')}</label>${seg(Object.entries(LN), L, 'setL')}` +
+    (a ? `<div class=card><label>${t('lim')}<input type=number inputmode=numeric value="${st.lim}" onchange="S.set.lim=Math.max(0,+this.value||0);save()"></label><label>${t('div')}<select onchange="S.set.div=this.value;save()">${[['cal', 'd_cal'], ['30', 'd_30'], ['work', 'd_work']].map(([k, l]) => `<option value=${k} ${st.div == k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select></label><label>${t('pinA')}<input inputmode=numeric value="${esc(st.pin.admin)}" onchange="S.set.pin.admin=this.value||'1234';save()"></label><label>${t('pinS')}<input inputmode=numeric value="${esc(st.pin.staff)}" onchange="S.set.pin.staff=this.value||'0000';save()"></label></div><div class=card><textarea id=bk rows=3></textarea><button class=b onclick="copyBk()">${t('backup')}</button><button class="b s" onclick="restore()">${t('restore')}</button></div>` : '') +
+    `<button class="b s" onclick="resetServerUrl()">${t('change_url')}</button><button class="b s" onclick="logout()">${t('logout')}</button><button class="b s" onclick="ov=null;render()">${t('close')}</button>`;
+}
+
+function copyBk() { const j = JSON.stringify(S), b = $('#bk'); b.value = j; b.select(); try { navigator.clipboard.writeText(j); } catch (e) {} alert(t('copied')); }
+function restore() { try { const o = JSON.parse($('#bk').value); if (!o.emps) throw 0; S = norm(o); save(); alert(t('restored')); render(); } catch (e) { alert(t('req')); } }
+function saveServerUrl() { const u = $('#srv_url').value.trim(); if (!u || !u.startsWith('http')) return alert(t('req')); API_URL = u; try { localStorage.setItem('pl_api_url', u); } catch (e) {} render(); }
+function resetServerUrl() { API_URL = ''; try { localStorage.removeItem('pl_api_url'); } catch (e) {} logout(); }
+
+/* ===== Cash Book ===== */
+let cf = td().slice(0, 8) + '01', ct = td();
+function cbRows() {
+  const nm = id => (S.emps.find(e => e.id == id) || {}).name || '', R = [], used = new Set();
+  S.pays.filter(p => !p.rv).forEach(p => R.push({ d: p.d, k: t('ty_' + p.ty), e: nm(p.emp), m: p.mode || '', o: p.a, i: 0, n: p.n, by: p.by }));
+  S.led.forEach(x => {
+    if (x.k != 'adv' || x.ref) return;
+    R.push({ d: x.d, k: t('k_adv'), e: nm(x.emp), m: '', o: x.a, i: 0, n: x.n, by: '' });
+    if (x.rv) {
+      const r = S.led.find(y => y.k == 'rev' && !used.has(y.id) && y.emp == x.emp && (y.ref ? y.ref == x.id : (!y.mo && y.a == -x.a)));
+      if (r) {
+        used.add(r.id);
+        R.push({ d: r.d, k: t('k_advrev'), e: nm(x.emp), m: '', o: 0, i: x.a, n: x.n, by: '' });
+      }
+    }
+  });
+  return R.filter(r => r.d >= cf && r.d <= ct).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+}
+
+function cbH() {
+  const R = cbRows(), sm = { cash: 0, bank: 0, upi: 0, '': 0 }, days = {};
+  let to = 0, ti = 0;
+  R.forEach(r => {
+    sm[r.m] = r2((sm[r.m] || 0) + r.o - r.i);
+    (days[r.d] = days[r.d] || []).push(r);
+    to = r2(to + r.o);
+    ti = r2(ti + r.i);
+  });
+  return `<h2>${t('cb')}</h2><div class=row><label>${t('from')}<input type=date value="${cf}" onchange="cf=this.value||cf;render()"></label><label>${t('to')}<input type=date value="${ct}" onchange="ct=this.value||ct;render()"></label></div><div class=card>${['cash', 'bank', 'upi', ''].map(m => `<div class=kv><span>${m ? t(m) : t('nomode')}</span><span>${M(sm[m])}</span></div>`).join('')}<div class=kv><span>${t('out')}</span><span>${M(to)}</span></div><div class=kv><span>${t('inn')}</span><span>${M(ti)}</span></div><div class=kv><b>${t('netOut')}</b><b>${M(to - ti)}</b></div></div>` +
+    (R.length ? Object.keys(days).sort().map(d => {
+      const a = days[d];
+      return `<div class=card><div class=kv><b>${D(d)}</b><b>${M(a.reduce((s, r) => s + r.o - r.i, 0))}</b></div>${a.map(r => `<div class=kv><span>${esc(r.e)}<br><small class=note>${r.k} · ${r.m ? t(r.m) : '—'}${r.n ? ' · ' + esc(r.n) : ''}${r.by ? ' · ' + t(r.by) : ''}</small></span><span class="${r.i ? '' : 'bad'}">${r.i ? '+' : '−'}${N(r.o || r.i)}</span></div>`).join('')}</div>`;
+    }).join('') : `<p class=note>${t('noTx')}</p>`) + `<button class="b np" onclick="window.print()">${t('print')}</button><button class="b s np" onclick="ov=null;render()">${t('close')}</button>`;
+}
+
+/* ===== Admin Dashboard ===== */
+let dashFilter = 'all';
+function dashH() {
+  const todayStr = td();
+  const activeEmps = S.emps.filter(e => e.active);
+  let pCnt = 0, hCnt = 0, aCnt = 0, uCnt = 0;
+  activeEmps.forEach(e => {
+    const st = (S.att[e.id + '|' + todayStr] || {}).s;
+    if (st === 'P') pCnt++; else if (st === 'H') hCnt++; else if (st === 'A') aCnt++; else uCnt++;
+  });
+  const totAdv = r2(S.emps.reduce((s, e) => s + Math.max(bal(e.id), 0), 0));
+  const totNetSal = r2(S.emps.filter(e => eligibleForMonth(e, ym)).reduce((s, e) => s + calc(e, ym).net, 0));
+
+  let logs = S.log.slice().reverse();
+  if (dashFilter !== 'all') logs = logs.filter(l => l.by === dashFilter);
+
+  const formatLogMsg = msg => {
+    if (!msg) return '';
+    if (msg.startsWith('att ')) {
+      const parts = msg.split(' ');
+      const [empId, attDate] = parts[1].split('|');
+      const emp = S.emps.find(e => e.id == empId);
+      const stName = { P: t('pres'), H: t('half'), A: t('abs') }[parts[2]] || parts[2];
+      return `${t('att')}: <b>${esc(emp ? emp.name : empId)}</b> → ${stName} (${D(attDate)})`;
+    }
+    if (msg.startsWith('pay ')) return `${t('pm')}: <b>${esc(msg.slice(4))}</b>`;
+    if (msg.startsWith('adv ')) return `${t('k_adv')}: <b>${M(+msg.slice(4))}</b>`;
+    return esc(msg);
+  };
+
+  return `<h2>${t('dash')}</h2>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="note">${t('total_emp')}</div><div class="stat-val">${activeEmps.length}</div></div>
+    <div class="stat-box"><div class="note">${t('att_today')}</div><div class="stat-val" style="color:var(--ac)">${pCnt} P / ${hCnt} H / ${aCnt} A</div><small class="note">${uCnt} ${t('unmarked')}</small></div>
+    <div class="stat-box"><div class="note">${t('net')} (${MY(ym)})</div><div class="stat-val">${M(totNetSal)}</div></div>
+    <div class="stat-box"><div class="note">${t('balance')}</div><div class="stat-val" style="color:var(--wn)">${M(totAdv)}</div></div>
+  </div>
+  <div class=seg style="margin:12px 0">
+    ${['all', 'admin', 'staff'].map(k => `<button class="${dashFilter == k ? 'on' : ''}" onclick="dashFilter='${k}';render()">${t(k)}</button>`).join('')}
+  </div>
+  <div class=card style="padding:4px 10px">
+    <div class=scroll><table class=g>
+      <tr><th>Time</th><th>${t('by')}</th><th>${t('action')}</th></tr>
+      ${logs.slice(0, 60).map(l => `<tr>
+        <td><small>${new Date(l.at).toLocaleDateString(loc(), { month: 'short', day: 'numeric' })} ${new Date(l.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small></td>
+        <td><span class="tag tag-${l.by || 'admin'}">${t(l.by || 'admin')}</span></td>
+        <td>${formatLogMsg(l.m)}</td>
+      </tr>`).join('') || `<tr><td colspan=3 class=note style="text-align:center;padding:12px">${t('noTx')}</td></tr>`}
+    </table></div>
+  </div>
+  <button class="b s np" onclick="ov=null;render()">${t('close')}</button>`;
+}
+
+/* ===== Shell ===== */
+function setL(l) { L = l; try { localStorage.setItem('pl_lang', l); } catch (e) {} if (role) { S.lang[role] = l; save(); } render(); }
+function setR(x) { lr = x; render(); }
+async function doLogin() {
+  if (busy) return;
+  const p = $('#pin').value;
+  if (!p) return alert(t('req'));
+  busy = 1;
+  render();
+  try {
+    const r = await api('login', lr, p);
+    if (!r.ok) { busy = 0; render(); return alert(t('wrong')); }
+    S = norm(r.state);
+    ver = r.ver;
+    cred = { role: lr, pin: p };
+    role = lr;
+    S.lang[role] = L;
+    v = 'att';
+    sel = null;
+    busy = 0;
+    render();
+    startPoll();
+  } catch (e) {
+    busy = 0;
+    render();
+    alert(t('neterr'));
+  }
+}
+const go = k => { v = k; sel = null; ov = null; render(); };
+function render() {
+  document.documentElement.lang = L;
+  let h;
+  const isHostedOnGas = (typeof google !== 'undefined' && google.script && google.script.run);
+  if (!isHostedOnGas && !API_URL) {
+    h = `<div class=lg><h1>${t('app')}</h1>${seg(Object.entries(LN), L, 'setL')}<div class=card><label>${t('api_url')}<input id=srv_url type=url placeholder="https://script.google.com/macros/s/.../exec"></label><button class=b onclick="saveServerUrl()">${t('save_url')}</button></div></div>`;
+  } else if (!role) {
+    h = `<div class=lg><h1>${t('app')}</h1>${seg(Object.entries(LN), L, 'setL')}${seg([['admin', t('admin')], ['staff', t('staff')]], lr, 'setR')}<input id=pin type=password inputmode=numeric placeholder="${t('pin')}" style="margin-top:12px" onkeydown="if(event.key==='Enter')doLogin()"><button class=b onclick="doLogin()" ${busy ? 'disabled' : ''}>${busy ? '...' : t('login')}</button>${!isHostedOnGas ? `<button class="b s" style="margin-top:16px;font-size:13px;min-height:40px" onclick="resetServerUrl()">${t('change_url')}</button>` : ''}</div>`;
+  } else {
+    const a = role == 'admin', tabs = a ? [['att', 'att'], ['pay', 'payroll'], ['adv', 'adv'], ['emp', 'emps']] : [['att', 'att'], ['pm', 'pm']], V = { att: vAtt, pay: vPay, adv: vAdv, emp: vEmp, pm: vPm };
+    h = `<header><h1>${t(tabs.find(x => x[0] == v)[1])}</h1><div class=row>${a ? `<button class="b s sm" title="${t('dash')}" onclick="ov='dash';render()">📊</button><button class="b s sm" title="${t('cb')}" onclick="ov='cb';render()">📒</button>` : ''}<button class="b s sm" title="${t('settings')}" onclick="ov='set';render()">⚙</button></div></header><main>${V[v]()}</main><nav>${tabs.map(([k, l]) => `<button class="${v == k ? 'on' : ''}" onclick="go('${k}')">${t(l)}</button>`).join('')}</nav>`;
+    if (ov) {
+      const e = S.emps.find(x => x.id == sel);
+      const b = ov == 'set' ? setH() : ov == 'slip' ? slipH(e, ym) : ov == 'sum' ? sumH() : ov == 'cb' ? cbH() : ov == 'dash' ? dashH() : ov == 'imp' ? impH() : ov == 'ot' ? otH(e) : payForm(sel);
+      h += `<div class=sheet>${b}${ov == 'slip' || ov == 'sum' ? `<button class="b np" onclick="window.print()">${t('print')}</button>` : ''}${ov != 'set' && ov != 'cb' && ov != 'dash' ? `<button class="b s np" onclick="ov=null;render()">${t('close')}</button>` : ''}</div>`;
+    }
+  }
+  $('#app').innerHTML = h;
+}
+load();
+render();
+</script></body></html>

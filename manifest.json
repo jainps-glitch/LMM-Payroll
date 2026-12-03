@@ -3,8 +3,8 @@
   "short_name": "AP Payroll",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fafaf8",
-  "theme_color": "#1f6f5c",
+  "background_color": "#f4f5f2",
+  "theme_color": "#145343",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/3135/3135679.png",

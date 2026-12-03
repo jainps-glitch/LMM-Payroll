@@ -1,15 +1,16 @@
-ANIL PLASTICS — PAYROLL & ATTENDANCE SYSTEM (v2)
+ANIL PLASTICS — PAYROLL & ATTENDANCE SYSTEM (v3)
 ==============================================
 Ready-to-use package (no coding required).
 
 WHAT'S NEW IN THIS PACKAGE:
-1. Per-Employee Advance Deduction Box on Payroll Screen:
-   - Displays each employee's current Advance Balance right inside their monthly payroll card.
-   - Lets you type the exact amount to deduct for that month for each employee (capped automatically at their advance balance) and immediately updates Net Payable and Remaining Advance.
-2. One-Click Excel Download (.xls):
-   - Added "Download Excel (.xls)" button on the Payroll screen and inside Monthly Summary.
-   - Exports a formatted Excel spreadsheet with all columns: Employee Name, Monthly Salary, Per-Day Rate, Weekday Days, Paid Sundays, Sunday Worked, Total Days, Gross, Overtime/Extras, Advance Balance, Advance Deducted, Already Paid, Net Payable, and Totals.
+1. Upgraded UI & Individual Employee Monthly Account View:
+   - Tapping any employee from the monthly Payroll list opens their dedicated full-screen Monthly Account breakdown.
+   - Displays exact Attendance Breakdown (Monthly salary, Per-day rate, Weekday days, Half-days, Absent days, Paid Sundays, Sunday worked, Total payable days).
+   - Displays every separate Salary Lifted entry (date, mode, type, note, amount) plus the total lifted.
+   - Remembers the employee's pre-agreed monthly advance deduction automatically, lets you override it for that specific month (e.g., changing 5000 to 3000), and shows Total Advance Left and Remaining Advance.
+2. Master Employee Directory Table:
+   - Clean, searchable table showing every employee's Name, Phone, Joining Date, Monthly Salary, Current Advance Balance, Pre-Agreed Monthly Deduction, Status, and a quick Edit button.
 
 HOW TO UPDATE YOUR EXISTING SETUP:
 1. GitHub: Open your GitHub repository -> click "Add file" -> "Upload files" -> drag and drop the new "index.html" -> click "Commit changes". (Wait 1-2 minutes and refresh your app link).
-2. Google Apps Script: Your existing "Code.gs" already supports this update, or you can paste the included "Code.gs" to stay completely in sync.
+2. Google Apps Script: Your existing "Code.gs" already works with this update, or you can paste the included "Code.gs" to keep the spreadsheet headers aligned.

@@ -71,10 +71,10 @@ const DEFAULT_API_URL = "";
 /* ===== Translations ===== */
 const LN={en:'English',hi:'हिन्दी'};
 const T={
-en:{app:'Anil Plastics Payroll',admin:'Admin',staff:'Staff',pin:'PIN',login:'Log in',logout:'Log out',wrong:'Wrong PIN',att:'Attendance',payroll:'Payroll',adv:'Advances',emps:'Employees',pm:'Payments',settings:'Settings',pres:'Present',half:'Half-day',abs:'Absent',late:'Late (>11:30)',lP:'P',lH:'H',lA:'A',grid:'Monthly grid',list:'Daily list',sunday:'Sunday: paid weekly off. Marking Present gives 1 extra day.',locked:'This date or month is locked.',noemp:'No employees for this date.',date:'Date',name:'Name',phone:'Phone',join:'Joining date',exit:'Exit date (optional)',salEff:'Salary effective from',salary:'Monthly salary',status:'Status',active:'Active',inactive:'Inactive',add:'Add',save:'Save',cancel:'Cancel',req:'Please fill the required fields.',amount:'Amount',note:'Note',mode:'Mode',cash:'Cash',bank:'Bank',upi:'UPI',type:'Type',ty_salary:'Salary',ty_part:'Part-payment',ty_adv:'Advance',ty_other:'Other',forMonth:'For month',saved:'Saved',recent:'Recent payments',balance:'Outstanding balance',monthlyDed:'Pre-agreed monthly deduction',onetime:'One-time deduction',k_adv:'Advance',k_open:'Opening balance',k_ded:'Deduction',k_dch:'Deduction changed',k_one:'One-time set',k_rev:'Reversal',days:'Weekday days earned',paidSun:'Paid Sundays',sunWork:'Sunday worked',rate:'Per-day rate',gross:'Gross salary',bonus:'Overtime / Extras',ded:'Advance deduction',paid:'Salary already lifted',net:'Net payable',overdue:'Overdue by {0} days',dueIn:'Due in {0} days',dueOn:'Due {0}',settled:'Settled',finalize:'Finalize month',finalized:'Finalized',reopen:'Reopen month',confirmFin:'Lock this month and post advance deductions?',payslip:'Account & Payslip',summary:'Monthly summary',print:'Print / PDF',excel:'Download Excel (.xls)',total:'Total',flag:'Deduction exceeds net salary',lim:'Staff can edit last N days',div:'Per-day divisor',d_cal:'Calendar days',d_30:'30 days',d_work:'Working days (no Sundays)',pinA:'Admin PIN',pinS:'Staff PIN',backup:'Copy backup',restore:'Restore from pasted backup',copied:'Backup copied',restored:'Restored',close:'Close',lang:'Language',ledger:'Ledger',balCol:'Balance',reverse:'Reverse',confirmRev:'Reverse this entry?',month:'Month',days_n:'Days',ok:'OK',neterr:'Cannot reach the server. Check internet or Server URL.',nosave:'Warning: data could not be saved! Take a backup.',cb:'Cash book',from:'From',to:'To',out:'Total paid out',inn:'Total received back',netOut:'Net paid out',nomode:'Mode not recorded',noTx:'No transactions',k_advrev:'Advance reversal',
+en:{app:'Anil Plastics Payroll',admin:'Admin',staff:'Staff',pin:'PIN',login:'Log in',logout:'Log out',wrong:'Wrong PIN',att:'Attendance',payroll:'Payroll',adv:'Advances',emps:'Employees',pm:'Payments',settings:'Settings',pres:'Present',half:'Half-day',abs:'Absent',late:'Late (>11:30)',lP:'P',lH:'H',lA:'A',grid:'Monthly grid',list:'Daily list',sunday:'Sunday: paid weekly off. Marking Present gives 1 extra day.',locked:'This date or month is locked.',noemp:'No employees for this date.',date:'Date',name:'Name',phone:'Phone',join:'Joining date',exit:'Exit date (optional)',salEff:'Salary effective from',salary:'Monthly salary',salary_basis:'Monthly salary rate at month-end',status:'Status',active:'Active',inactive:'Inactive',add:'Add',save:'Save',cancel:'Cancel',req:'Please fill the required fields.',amount:'Amount',note:'Note',mode:'Mode',cash:'Cash',bank:'Bank',upi:'UPI',type:'Type',ty_salary:'Salary',ty_part:'Part-payment',ty_adv:'Advance',ty_other:'Other',forMonth:'For month',saved:'Saved',recent:'Recent payments',balance:'Outstanding balance',monthlyDed:'Pre-agreed monthly deduction',onetime:'One-time deduction',k_adv:'Advance',k_open:'Opening balance',k_ded:'Deduction',k_dch:'Deduction changed',k_one:'One-time set',k_rev:'Reversal',days:'Weekday days earned',paidSun:'Paid Sundays',sunWork:'Sunday worked',rate:'Per-day rate',gross:'Gross salary',bonus:'Overtime / Extras',ded:'Advance deduction',paid:'Salary already lifted',net:'Net payable',overdue:'Overdue by {0} days',dueIn:'Due in {0} days',dueOn:'Due {0}',settled:'Settled',finalize:'Finalize month',finalized:'Finalized',reopen:'Reopen month',confirmFin:'Lock this month and post advance deductions?',payslip:'Account & Payslip',summary:'Monthly summary',print:'Print / PDF',excel:'Download Excel (.xls)',total:'Total',flag:'Deduction exceeds net salary',lim:'Staff can edit last N days',div:'Per-day divisor',d_cal:'Calendar days',d_30:'30 days',d_work:'Working days (no Sundays)',pinA:'Admin PIN',pinS:'Staff PIN',backup:'Copy backup',restore:'Restore from pasted backup',copied:'Backup copied',restored:'Restored',close:'Close',lang:'Language',ledger:'Ledger',balCol:'Balance',reverse:'Reverse',confirmRev:'Reverse this entry?',month:'Month',days_n:'Days',ok:'OK',neterr:'Cannot reach the server. Check internet or Server URL.',nosave:'Warning: data could not be saved! Take a backup.',cb:'Cash book',from:'From',to:'To',out:'Total paid out',inn:'Total received back',netOut:'Net paid out',nomode:'Mode not recorded',noTx:'No transactions',k_advrev:'Advance reversal',
 import_btn:'+ Import CSV',import_title:'Import Employees',import_help:'Format per line: Name, Monthly Salary, Joining Date (YYYY-MM-DD), Phone (optional)',import_paste:'Paste CSV or Excel rows here:',import_or:'or choose a CSV file:',import_run:'Import Now',import_done:'Imported {0} new, skipped {1} duplicates.',dash:'Activity Dashboard',all:'All',by:'By',action:'Action',att_today:'Today Attended',total_emp:'Active Employees',unmarked:'Unmarked',cash_adv_only:'Staff can record advances only via Cash.',mark_all_p:'Mark All Present',mark_all_done:'All active employees marked Present for this day.',no_adv_emps:'No employees with outstanding advance balance.',api_url:'Google Apps Script Web App URL',save_url:'Connect Server',change_url:'Change Server URL',dup_emp:'An employee with this name or phone already exists.',ot_add:'+ Overtime / Extra',ot_title:'Overtime / Extras',shift_info:'Shift: 11:00 AM – 8:30 PM (30m grace; Late does not deduct half-day)',adv_bal_short:'Total Advance Left',ded_this_mo:'Deduct from Advance',rem_adv:'Remaining Advance After Ded.',
 abs_days:'Absent days',half_days:'Half-days',tot_days_payable:'Total payable days',lifted_entries:'Salary Lifted (Individual Entries)',no_lifted:'No salary lifted yet this month.',pre_agreed_note:'Pre-agreed monthly deduction: {0} (editable for this month)',reset_agreed:'Reset to pre-agreed',emp_master:'Master Employee Directory',search_emp:'Search employee by name or phone...',edit_emp:'Edit',att_summary_hdr:'Attendance Breakdown',sal_summary_hdr:'Salary & Deductions Account',tap_open:'Tap to open individual account →',edit_pay:'Edit Payment',del_pay:'Delete / Reverse',confirmDelPay:'Remove this payment entry from calculations?'},
-hi:{app:'अनिल प्लास्टिक्स वेतन',admin:'एडमिन',staff:'स्टाफ',pin:'पिन',login:'लॉग इन',logout:'लॉग आउट',wrong:'गलत पिन',att:'उपस्थिति',payroll:'पेरोल',adv:'अग्रिम',emps:'कर्मचारी',pm:'भुगतान',settings:'सेटिंग्स',pres:'उपस्थित',half:'आधा दिन',abs:'अनुपस्थित',late:'देर (>11:30)',lP:'उ',lH:'आ',lA:'अ',grid:'मासिक ग्रिड',list:'दैनिक सूची',sunday:'रविवार: सवेतन अवकाश। उपस्थित करने पर 1 अतिरिक्त दिन मिलेगा।',locked:'यह तारीख या माह लॉक है।',noemp:'इस तारीख के लिए कोई कर्मचारी नहीं।',date:'तारीख',name:'नाम',phone:'फ़ोन',join:'नियुक्ति तिथि',exit:'छोड़ने की तिथि (वैकल्पिक)',salEff:'वेतन प्रभावी तिथि',salary:'मासिक वेतन',status:'स्थिति',active:'सक्रिय',inactive:'निष्क्रिय',add:'जोड़ें',save:'सहेजें',cancel:'रद्द करें',req:'कृपया आवश्यक जानकारी भरें।',amount:'राशि',note:'टिप्पणी',mode:'माध्यम',cash:'नकद',bank:'बैंक',upi:'यूपीआई',type:'प्रकार',ty_salary:'वेतन',ty_part:'आंशिक भुगतान',ty_adv:'अग्रिम',ty_other:'अन्य',forMonth:'किस माह के लिए',saved:'सहेजा गया',recent:'हाल के भुगतान',balance:'बकाया शेष',monthlyDed:'पूर्व-तय मासिक कटौती',onetime:'एकमुश्त कटौती',k_adv:'अग्रिम',k_open:'प्रारंभिक शेष',k_ded:'कटौती',k_dch:'कटौती बदली',k_one:'एकमुश्त तय',k_rev:'उलट प्रविष्टि',days:'कार्यदिवस अर्जित',paidSun:'सवेतन रविवार',sunWork:'रविवार कार्य',rate:'प्रतिदिन दर',gross:'कुल वेतन',bonus:'ओवरटाइम / अतिरिक्त',ded:'अग्रिम कटौती',paid:'कुल उठाया गया वेतन',net:'देय राशि',overdue:'{0} दिन विलंब',dueIn:'{0} दिन में देय',dueOn:'देय तिथि {0}',settled:'चुकता',finalize:'माह अंतिम करें',finalized:'अंतिम किया गया',reopen:'माह फिर खोलें',confirmFin:'माह लॉक करें और अग्रिम कटौती दर्ज करें?',payslip:'हिसाब और वेतन पर्ची',summary:'मासिक सारांश',print:'प्रिंट / पीडीएफ',excel:'एक्सेल डाउनलोड (.xls)',total:'कुल',flag:'कटौती शुद्ध वेतन से अधिक है',lim:'स्टाफ पिछले N दिन बदल सकता है',div:'प्रतिदिन भाजक',d_cal:'कैलेंडर दिन',d_30:'30 दिन',d_work:'कार्य दिवस (रविवार छोड़कर)',pinA:'एडमिन पिन',pinS:'स्टाफ पिन',backup:'बैकअप कॉपी करें',restore:'चिपकाए बैकअप से बहाल करें',copied:'बैकअप कॉपी हुआ',restored:'बहाल हुआ',close:'बंद करें',lang:'भाषा',ledger:'खाता',balCol:'शेष',reverse:'उलटें',confirmRev:'यह प्रविष्टि उलटें?',month:'माह',days_n:'दिन',ok:'ठीक है',neterr:'सर्वर से संपर्क नहीं हो पा रहा। इंटरनेट या सर्वर URL जाँचें।',nosave:'चेतावनी: डेटा सहेजा नहीं जा सका! बैकअप लें।',cb:'कैश बुक',from:'से',to:'तक',out:'कुल निकासी',inn:'कुल वापसी',netOut:'शुद्ध निकासी',nomode:'माध्यम दर्ज नहीं',noTx:'कोई लेन-देन नहीं',k_advrev:'अग्रिम उलट',
+hi:{app:'अनिल प्लास्टिक्स वेतन',admin:'एडमिन',staff:'स्टाफ',pin:'पिन',login:'लॉग इन',logout:'लॉग आउट',wrong:'गलत पिन',att:'उपस्थिति',payroll:'पेरोल',adv:'अग्रिम',emps:'कर्मचारी',pm:'भुगतान',settings:'सेटिंग्स',pres:'उपस्थित',half:'आधा दिन',abs:'अनुपस्थित',late:'देर (>11:30)',lP:'उ',lH:'आ',lA:'अ',grid:'मासिक ग्रिड',list:'दैनिक सूची',sunday:'रविवार: सवेतन अवकाश। उपस्थित करने पर 1 अतिरिक्त दिन मिलेगा।',locked:'यह तारीख या माह लॉक है।',noemp:'इस तारीख के लिए कोई कर्मचारी नहीं।',date:'तारीख',name:'नाम',phone:'फ़ोन',join:'नियुक्ति तिथि',exit:'छोड़ने की तिथि (वैकल्पिक)',salEff:'वेतन प्रभावी तिथि',salary:'मासिक वेतन',salary_basis:'माह के अंत की मासिक वेतन दर',status:'स्थिति',active:'सक्रिय',inactive:'निष्क्रिय',add:'जोड़ें',save:'सहेजें',cancel:'रद्द करें',req:'कृपया आवश्यक जानकारी भरें।',amount:'राशि',note:'टिप्पणी',mode:'माध्यम',cash:'नकद',bank:'बैंक',upi:'यूपीआई',type:'प्रकार',ty_salary:'वेतन',ty_part:'आंशिक भुगतान',ty_adv:'अग्रिम',ty_other:'अन्य',forMonth:'किस माह के लिए',saved:'सहेजा गया',recent:'हाल के भुगतान',balance:'बकाया शेष',monthlyDed:'पूर्व-तय मासिक कटौती',onetime:'एकमुश्त कटौती',k_adv:'अग्रिम',k_open:'प्रारंभिक शेष',k_ded:'कटौती',k_dch:'कटौती बदली',k_one:'एकमुश्त तय',k_rev:'उलट प्रविष्टि',days:'कार्यदिवस अर्जित',paidSun:'सवेतन रविवार',sunWork:'रविवार कार्य',rate:'प्रतिदिन दर',gross:'कुल वेतन',bonus:'ओवरटाइम / अतिरिक्त',ded:'अग्रिम कटौती',paid:'कुल उठाया गया वेतन',net:'देय राशि',overdue:'{0} दिन विलंब',dueIn:'{0} दिन में देय',dueOn:'देय तिथि {0}',settled:'चुकता',finalize:'माह अंतिम करें',finalized:'अंतिम किया गया',reopen:'माह फिर खोलें',confirmFin:'माह लॉक करें और अग्रिम कटौती दर्ज करें?',payslip:'हिसाब और वेतन पर्ची',summary:'मासिक सारांश',print:'प्रिंट / पीडीएफ',excel:'एक्सेल डाउनलोड (.xls)',total:'कुल',flag:'कटौती शुद्ध वेतन से अधिक है',lim:'स्टाफ पिछले N दिन बदल सकता है',div:'प्रतिदिन भाजक',d_cal:'कैलेंडर दिन',d_30:'30 दिन',d_work:'कार्य दिवस (रविवार छोड़कर)',pinA:'एडमिन पिन',pinS:'स्टाफ पिन',backup:'बैकअप कॉपी करें',restore:'चिपकाए बैकअप से बहाल करें',copied:'बैकअप कॉपी हुआ',restored:'बहाल हुआ',close:'बंद करें',lang:'भाषा',ledger:'खाता',balCol:'शेष',reverse:'उलटें',confirmRev:'यह प्रविष्टि उलटें?',month:'माह',days_n:'दिन',ok:'ठीक है',neterr:'सर्वर से संपर्क नहीं हो पा रहा। इंटरनेट या सर्वर URL जाँचें।',nosave:'चेतावनी: डेटा सहेजा नहीं जा सका! बैकअप लें।',cb:'कैश बुक',from:'से',to:'तक',out:'कुल निकासी',inn:'कुल वापसी',netOut:'शुद्ध निकासी',nomode:'माध्यम दर्ज नहीं',noTx:'कोई लेन-देन नहीं',k_advrev:'अग्रिम उलट',
 import_btn:'+ सीएसवी आयात करें',import_title:'कर्मचारी सूची आयात करें',import_help:'प्रति पंक्ति प्रारूप: नाम, मासिक वेतन, नियुक्ति तिथि (YYYY-MM-DD), फोन (वैकल्पिक)',import_paste:'यहाँ CSV या Excel पंक्तियाँ चिपकाएँ:',import_or:'या CSV फ़ाइल चुनें:',import_run:'अभी आयात करें',import_done:'{0} नए आयात किए गए, {1} डुप्लिकेट छोड़े गए।',dash:'गतिविधि डैशबोर्ड',all:'सभी',by:'द्वारा',action:'गतिविधि',att_today:'आज उपस्थिति',total_emp:'सक्रिय कर्मचारी',unmarked:'अचिह्नित',cash_adv_only:'स्टाफ केवल नकद में अग्रिम दर्ज कर सकता है।',mark_all_p:'सभी को उपस्थित दर्ज करें',mark_all_done:'इस दिन सभी सक्रिय कर्मचारियों को उपस्थित दर्ज कर दिया गया है।',no_adv_emps:'किसी कर्मचारी का अग्रिम बकाया नहीं है।',api_url:'Google Apps Script Web App URL',save_url:'सर्वर जोड़ें',change_url:'सर्वर URL बदलें',dup_emp:'इस नाम या फ़ोन वाला कर्मचारी पहले से मौजूद है।',ot_add:'+ ओवरटाइम / अतिरिक्त',ot_title:'ओवरटाइम / अतिरिक्त',shift_info:'समय: सुबह 11:00 – रात 8:30 (30 मिनट छूट; देर से आने पर आधा दिन नहीं कटता)',adv_bal_short:'कुल शेष अग्रिम',ded_this_mo:'अग्रिम से कटौती',rem_adv:'कटौती के बाद शेष अग्रिम',
 abs_days:'अनुपस्थित दिन',half_days:'आधे दिन',tot_days_payable:'कुल देय दिन',lifted_entries:'उठाया गया वेतन (अलग-अलग प्रविष्टियाँ)',no_lifted:'इस माह अभी तक कोई वेतन नहीं उठाया गया।',pre_agreed_note:'पूर्व-तय मासिक कटौती: {0} (इस माह के लिए बदली जा सकती है)',reset_agreed:'पूर्व-तय पर रीसेट करें',emp_master:'मास्टर कर्मचारी सूची',search_emp:'नाम या फ़ोन से खोजें...',edit_emp:'संपादित करें',att_summary_hdr:'उपस्थिति विवरण',sal_summary_hdr:'वेतन और कटौती हिसाब',tap_open:'पूरा हिसाब देखने के लिए दबाएँ →',edit_pay:'भुगतान सुधारें',del_pay:'हटाएँ / उलटें',confirmDelPay:'क्या इस भुगतान प्रविष्टि को गणना से हटाना है?'}};
 
@@ -117,7 +117,7 @@ const api = async (fn, ...args) => {
 
 function save(){dirty=1;clearTimeout(tmr);tmr=setTimeout(push,500)}
 async function push(){if(!cred)return;if(sav){tmr=setTimeout(push,700);return}sav=1;dirty=0;const a=PA,p=PP,sp=cred.role=='admin'?String(S.set.pin.admin):cred.pin;PA={};PP=[];
-try{const r=await api('save',cred.role,cred.pin,ver,cred.role=='admin'?JSON.parse(JSON.stringify(S)):null,a,p);if(!r.ok)throw 0;ver=r.ver;cred.pin=sp;if(!dirty)S=norm(r.state)}
+try{const r=await api('save',cred.role,cred.pin,ver,cred.role=='admin'?JSON.parse(JSON.stringify(S)):null,a,p);if(!r.ok)throw 0;ver=r.ver;cred.pin=sp;if(!dirty)S=norm(r.state);if(p.length)toast(t('saved'))}
 catch(e){PA={...a,...PA};PP=p.concat(PP);toast(t('nosave'));tmr=setTimeout(push,5000)}finally{sav=0}}
 function startPoll(){clearInterval(pt);pt=setInterval(async()=>{if(!cred||sav||dirty||Object.keys(PA).length||PP.length)return;try{const r=await api('pull',cred.role,cred.pin,ver);if(r.ok&&r.ver!=ver&&r.state&&!dirty){S=norm(r.state);ver=r.ver;const ae=document.activeElement;if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))&&!sel&&(!ov||ov=='cb'||ov=='sum'||ov=='dash')&&v!='pm')render()}}catch(e){}},15000)}
 function logout(){role=null;cred=null;ov=null;S=norm(null);clearInterval(pt);render()}
@@ -128,91 +128,65 @@ window.alert=m=>toast(m);
 const seg=(items,cur,fn)=>`<div class=seg>${items.map(([k,l])=>`<button class="${cur==k?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`;
 
 /* ===== Payroll Calculation Engine (v2 Proven Core + Clean Day Counts) ===== */
-const bal = id => r2(S.led.filter(x => x.emp == id && !x.rv).reduce((s, x) => s + x.a, 0));
-
-function salOnDate(e, dt) {
-  if (!e.salHist || !e.salHist.length) return +e.salary || 0;
-  let s = +e.salary || 0;
-  const sorted = e.salHist.slice().sort((a, b) => a.d < b.d ? -1 : 1);
-  for (const h of sorted) {
-    if (h.d <= dt) s = +h.s;
-  }
-  return s;
+const bal = id => r2(S.led.filter(x => x.emp == id && !x.rv).reduce((s, x) => s + (+x.a || 0), 0));
+function balAsOf(id, date, month) {
+  return r2(S.led.filter(x => {
+    if (x.emp != id || x.rv) return false;
+    // Payroll deductions/reversals are assigned to a payroll month, even if
+    // the administrator posts them on a later calendar date.
+    if (x.mo && (x.k === 'ded' || (x.k === 'rev' && x.n === ''))) return x.mo <= month;
+    return (x.d || '') <= date;
+  }).reduce((sum,x)=>sum+(+x.a||0),0));
 }
 
+function salOnDate(e, dt) {
+  const hist = (e.salHist || []).slice().filter(h => h && /^\d{4}-\d{2}-\d{2}$/.test(h.d)).sort((a,b)=>a.d.localeCompare(b.d));
+  if (!hist.length) return +e.salary || 0;
+  let rate = +hist[0].s || 0;
+  for (const h of hist) { if (h.d > dt) break; rate = +h.s || 0; }
+  return rate;
+}
+
+function deductionOnDate(e, dt) {
+  const hist=(e.dedHist||[]).slice().filter(h=>h&&/^\\d{4}-\\d{2}-\\d{2}$/.test(h.d)).sort((a,b)=>a.d.localeCompare(b.d));
+  if(!hist.length) return Math.max(+e.ded||0,0);
+  let amount=+hist[0].a||0;
+  for(const h of hist){if(h.d>dt)break;amount=+h.a||0;}
+  return Math.max(amount,0);
+}
 function calc(e, m) {
-  const [y, mo] = m.split('-').map(Number);
-  const n = new Date(y, mo, 0).getDate();
+  const [y, mo] = m.split('-').map(Number), n = new Date(y, mo, 0).getDate();
   const liftedList = S.pays.filter(p => p.emp == e.id && p.mo == m && p.ty !== 'adv' && !p.rv);
-  const paid = r2(liftedList.reduce((s, p) => s + p.a, 0));
-  const f = (S.fin[m] || {}).rows?.[e.id];
-  const b = Math.max(bal(e.id), 0);
-
-  let wk = 0, sn = 0, xs = 0, wd = 0, absDays = 0, halfDays = 0;
-  for (let d = 1; d <= n; d++) {
-    const k = m + '-' + pad(d);
-    const w = new Date(y, mo - 1, d).getDay();
-    if (w) wd++;
-    if (k < e.join || (e.exit && k > e.exit)) continue;
-    const a = S.att[e.id + '|' + k];
-    const st = a ? a.s : '';
-    const x = ({ P: 1, H: 0.5 }[st] || 0);
-    if (w) {
-      wk += x;
-      if (st === 'A') absDays += 1;
-      if (st === 'H') halfDays += 1;
-    } else {
-      sn++;
-      xs += x;
-    }
+  const paid = r2(liftedList.reduce((sum,p)=>sum+(+p.a||0),0));
+  const f = (S.fin[m] || {}).rows?.[e.id], b = Math.max(balAsOf(e.id,m+'-'+pad(n),m),0);
+  let wk=0,sn=0,xs=0,wd=0,absDays=0,halfDays=0,missingDays=0,gross=0;
+  for(let d=1;d<=n;d++){
+    const k=m+'-'+pad(d), w=new Date(y,mo-1,d).getDay();
+    if(w) wd++;
+    if(k<e.join || (e.exit && k>e.exit)) continue;
+    const a=S.att[e.id+'|'+k], st=a?a.s:'', x=({P:1,H:0.5}[st]||0);
+    if(w){ if(!a||!st) missingDays++; wk+=x; if(st==='A')absDays++; if(st==='H')halfDays++; }
+    else { sn++; xs+=x; }
   }
-
-  if (f) {
-    return {
-      ...f,
-      absDays: f.absDays !== undefined ? f.absDays : absDays,
-      halfDays: f.halfDays !== undefined ? f.halfDays : halfDays,
-      advBal: b,
-      agreedDed: Math.max(e.ded || 0, 0),
-      hasCustom: false,
-      liftedList,
-      paid,
-      net: r2(f.gross + f.cp - f.ded - paid)
-    };
+  if(f) return {...f,absDays:f.absDays!==undefined?f.absDays:absDays,halfDays:f.halfDays!==undefined?f.halfDays:halfDays,
+    missingDays:f.missingDays!==undefined?f.missingDays:missingDays,advBal:b,agreedDed:deductionOnDate(e,m+'-'+pad(n)),hasCustom:false,liftedList,paid,
+    net:r2((+f.gross||0)+(+f.cp||0)-(+f.ded||0)-paid)};
+  const dv=S.set.div==='30'?30:S.set.div==='work'?wd:n;
+  for(let d=1;d<=n;d++){
+    const k=m+'-'+pad(d);
+    if(k<e.join || (e.exit && k>e.exit)) continue;
+    const w=new Date(y,mo-1,d).getDay(), st=(S.att[e.id+'|'+k]||{}).s||'', x=({P:1,H:0.5}[st]||0);
+    const units=w?x:1+x;
+    if(units) gross+=(salOnDate(e,k)/dv)*units;
   }
-
-  const dv = S.set.div == '30' ? 30 : S.set.div == 'work' ? wd : n;
-  const effSal = salOnDate(e, m + '-' + pad(n));
-  const rate = r2(effSal / dv);
-  const days = r2(wk + sn + xs);
-  const gross = r2((effSal / dv) * days);
-  const cp = r2((S.comp[e.id + '|' + m] || []).reduce((s, c) => s + c.a, 0));
-
-  const key = e.id + '|' + m;
-  const hasCustom = Object.prototype.hasOwnProperty.call(S.one, key);
-  const agreedDed = Math.max(e.ded || 0, 0);
-  const requestedDed = hasCustom ? Math.max(+S.one[key] || 0, 0) : agreedDed;
-  const ded = r2(Math.min(requestedDed, b));
-
-  return {
-    rate,
-    wk: r2(wk),
-    absDays,
-    halfDays,
-    sn,
-    xs: r2(xs),
-    days,
-    gross,
-    cp,
-    advBal: b,
-    agreedDed,
-    hasCustom,
-    ded,
-    liftedList,
-    paid,
-    net: r2(gross + cp - ded - paid),
-    flag: ded > (gross + cp)
-  };
+  const rate=r2(salOnDate(e,m+'-'+pad(n))/dv), days=r2(wk+sn+xs);
+  gross=r2(gross);
+  const cp=r2((S.comp[e.id+'|'+m]||[]).reduce((sum,c)=>sum+(+c.a||0),0));
+  const key=e.id+'|'+m, hasCustom=Object.prototype.hasOwnProperty.call(S.one,key);
+  const agreedDed=deductionOnDate(e,m+'-'+pad(n)), requestedDed=hasCustom?Math.max(+S.one[key]||0,0):agreedDed;
+  const ded=r2(Math.min(requestedDed,b,Math.max(0,gross+cp)));
+  return {rate,wk:r2(wk),absDays,halfDays,missingDays,sn,xs:r2(xs),days,gross,cp,advBal:b,agreedDed,hasCustom,ded,liftedList,paid,
+    net:r2(gross+cp-ded-paid),flag:requestedDed>Math.max(0,gross+cp)||paid>Math.max(0,gross+cp-ded)};
 }
 
 /* ===== Attendance View ===== */
@@ -299,7 +273,8 @@ function toggleLate(id) {
 /* ===== Payroll View: Complete List -> Individual Employee Account Screen ===== */
 function eligibleForMonth(e, m) {
   if (S.fin[m]?.rows?.[e.id]) return true;
-  if (e.join > m + '-31') return false;
+  const [yy,mm]=m.split('-').map(Number), last=m+'-'+pad(new Date(yy,mm,0).getDate());
+  if (e.join > last) return false;
   if (e.exit && e.exit < m + '-01') return false;
   if (e.active) return true;
   const hasAtt = Object.keys(S.att).some(k => k.startsWith(e.id + '|' + m) && S.att[k].s);
@@ -408,7 +383,7 @@ function empPayDetailH(e) {
 
     <div class=card>
       <h3>${t('att_summary_hdr')}</h3>
-      <div class=kv><span>${t('salary')}</span><b>${M(e.salary)}</b></div>
+      <div class=kv><span>${t('salary_basis')}</span><b>${M(salOnDate(e,ym+'-'+pad(new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate())))}</b></div>
       <div class=kv><span>${t('rate')}</span><span>${M(c.rate)}</span></div>
       <div class=kv><span>${t('days')}</span><span>${N(c.wk)}</span></div>
       <div class=kv><span>${t('half_days')}</span><span>${N(c.halfDays)}</span></div>
@@ -445,6 +420,8 @@ function empPayDetailH(e) {
 
 function openEditPay(payId) {
   if (role !== 'admin') return;
+  const target=S.pays.find(p=>p.id===payId);
+  if(target && (S.fin[target.mo] || S.fin[target.d.slice(0,7)])) return alert(t('locked'));
   editPayId = payId;
   ov = 'pay';
   render();
@@ -455,16 +432,15 @@ function deletePayEntry(payId) {
   ask(t('confirmDelPay'), () => {
     const p = S.pays.find(x => x.id === payId);
     if (!p) return;
+    if(S.fin[p.mo] || S.fin[p.d.slice(0,7)]) return alert(t('locked'));
     p.rv = 1;
     // If it was linked to an advance ledger entry, mark that reversed too
     const ledItem = S.led.find(x => x.ref === payId && !x.rv);
     if (ledItem) {
-      ledItem.rv = 1;
       S.led.push({ id: uid(), emp: p.emp, d: td(), k: 'rev', a: -ledItem.a, ref: ledItem.id, n: 'Payment deleted' });
     }
     lg('del_pay ' + payId + ' (' + p.a + ')');
     save();
-    toast(t('saved'));
     render();
   });
 }
@@ -480,7 +456,7 @@ function exportPayrollExcel() {
       <td>${esc(e.name)}</td>
       <td>${esc(e.phone || '')}</td>
       <td>${e.join || ''}</td>
-      <td style="text-align:right">${e.salary.toFixed(2)}</td>
+      <td style="text-align:right">${salOnDate(e,ym+'-'+pad(new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate())).toFixed(2)}</td>
       <td style="text-align:right">${c.rate.toFixed(2)}</td>
       <td style="text-align:right">${c.wk}</td>
       <td style="text-align:right">${c.absDays}</td>
@@ -506,7 +482,7 @@ function exportPayrollExcel() {
           <th>Employee Name</th>
           <th>Phone</th>
           <th>Joining Date</th>
-          <th>Monthly Salary</th>
+          <th>Month-end Salary Rate</th>
           <th>Per-Day Rate</th>
           <th>Weekday Days</th>
           <th>Absent Days</th>
@@ -523,7 +499,7 @@ function exportPayrollExcel() {
         ${rowsHtml}
         <tr style="background:#f4f5f2;font-weight:bold;">
           <td colspan="4">TOTAL</td>
-          <td style="text-align:right">${sumCol(e => e.salary).toFixed(2)}</td>
+          <td style="text-align:right">${sumCol((e) => salOnDate(e,ym+'-'+pad(new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate()))).toFixed(2)}</td>
           <td></td>
           <td style="text-align:right">${sumCol((e, c) => c.wk)}</td>
           <td style="text-align:right">${sumCol((e, c) => c.absDays)}</td>
@@ -577,8 +553,17 @@ function delOt(empId, idx) {
   render();
 }
 
-function fin() { ask(t('confirmFin'), fin2); }
+function fin() {
+  const [yy,mm]=ym.split('-').map(Number), end=ym+'-'+pad(new Date(yy,mm,0).getDate());
+  if(end>td()) return alert('You can finalise a month only after its last calendar day.');
+  const incomplete=S.emps.filter(e=>eligibleForMonth(e,ym)).map(e=>[e,calc(e,ym)]).filter(x=>x[1].missingDays>0);
+  if(incomplete.length) return alert('Payroll closing blocked. Complete weekday attendance first:\n'+incomplete.slice(0,10).map(x=>x[0].name+': '+x[1].missingDays+' missing weekday(s)').join('\n'));
+  const overpaid=S.emps.filter(e=>eligibleForMonth(e,ym)).map(e=>[e,calc(e,ym)]).filter(x=>x[1].net<0);
+  if(overpaid.length) return alert('Payroll closing blocked: payments exceed calculated net salary for one or more employees. Review them first.');
+  ask(t('confirmFin'),fin2);
+}
 function fin2() {
+  if(S.fin[ym]) return alert('This month is already finalised.');
   const rows = {};
   S.emps.filter(e => eligibleForMonth(e, ym)).forEach(e => {
     const c = calc(e, ym);
@@ -592,7 +577,6 @@ function fin2() {
 }
 function reopen() {
   S.led.filter(x => x.mo == ym && x.k == 'ded' && !x.rv).forEach(x => {
-    x.rv = 1;
     S.led.push({ id: uid(), emp: x.emp, d: td(), k: 'rev', a: -x.a, mo: ym, n: '' });
   });
   delete S.fin[ym];
@@ -611,7 +595,7 @@ function vAdv() {
   let b = 0;
   const rows = S.led.filter(x => x.emp == sel).map(x => {
     if (!x.rv) b = r2(b + x.a);
-    return `<tr class="${x.rv ? 'rv' : ''}"><td>${D(x.d)}</td><td>${t('k_' + x.k)}${x.mo ? ' ' + MY(x.mo) : ''}<br><small>${esc(x.n)}</small></td><td>${x.a ? N(x.a) : ''}</td><td>${N(b)}</td><td>${['adv', 'open', 'ded'].includes(x.k) && !x.rv ? `<button class="b s sm" onclick="rvs('${x.id}')">↺</button>` : ''}</td></tr>`;
+    return `<tr class="${x.rv ? 'rv' : ''}"><td>${D(x.d)}</td><td>${t('k_' + x.k)}${x.mo ? ' ' + MY(x.mo) : ''}<br><small>${esc(x.n)}</small></td><td>${x.a ? N(x.a) : ''}</td><td>${N(b)}</td><td>${['adv', 'open', 'ded'].includes(x.k) && !x.rv && !S.led.some(z => z.k === 'rev' && z.ref === x.id) ? `<button class="b s sm" onclick="rvs('${x.id}')">↺</button>` : ''}</td></tr>`;
   }).join('');
   return `<button class="b s" style="margin-bottom:10px" onclick="sel=null;render()">←</button><h2>${esc(e.name)}</h2><div class=big>${t('balance')}: ${M(bal(e.id))}</div><div class=card><label>${t('date')}<input id=a1 type=date value="${td()}"></label><label>${t('amount')}<input id=a2 type=number inputmode=decimal></label><select id=a3><option value=adv>${t('k_adv')}</option><option value=open>${t('k_open')}</option></select><label>${t('note')}<input id=a4></label><button class=b onclick="addAdv()">${t('add')}</button></div>
   <div class=card><label>${t('monthlyDed')}<input id=md type=number inputmode=decimal value="${e.ded || 0}"></label><button class=b onclick="setDed()">${t('save')}</button><label>${t('month')}<input type=month value="${cm}" onchange="ym=this.value||ym;render()"></label><label>${t('onetime')} (${MY(cm)})<input id=ot type=number inputmode=decimal value="${S.one[e.id + '|' + cm] !== undefined ? S.one[e.id + '|' + cm] : ''}"></label><button class=b onclick="setOne()">${t('save')}</button></div>
@@ -629,6 +613,8 @@ function setDed() {
   const e = S.emps.find(x => x.id == sel), n = r2(Math.max(+$('#md').value || 0, 0));
   if (n != (e.ded || 0)) {
     S.led.push({ id: uid(), emp: sel, d: td(), k: 'dch', a: 0, n: N(e.ded || 0) + ' → ' + N(n) });
+    e.dedHist = e.dedHist || [{ d: e.join, a: +e.ded || 0 }];
+    e.dedHist.push({ d: td(), a: n });
     e.ded = n;
     lg('ded ' + n);
     save();
@@ -655,10 +641,11 @@ function setOne() {
 function rvs(id) {
   ask(t('confirmRev'), () => {
     const x = S.led.find(y => y.id == id);
-    if (!x || x.rv) return;
-    x.rv = 1;
+    if (!x || x.rv || S.led.some(z => z.k === 'rev' && z.ref === x.id)) return;
+    if (x.mo && S.fin[x.mo]) return toast(t('locked'));
     if (x.ref) {
       const p = S.pays.find(y => y.id == x.ref);
+      if (p && (S.fin[p.mo] || S.fin[p.d.slice(0,7)])) return toast(t('locked'));
       if (p) p.rv = 1;
     }
     S.led.push({ id: uid(), emp: x.emp, d: td(), k: 'rev', a: -x.a, ref: id, n: t('k_' + x.k) });
@@ -734,19 +721,26 @@ function vEmp() {
     </div>`;
 }
 
+function joinDInvalid(joinD,exitD){
+  if(joinD && !/^\d{4}-\d{2}-\d{2}$/.test(joinD)) return true;
+  if(exitD && !/^\d{4}-\d{2}-\d{2}$/.test(exitD)) return true;
+  return !!(joinD && exitD && exitD<joinD);
+}
 function saveE() {
   const n = $('#en').value.trim(), s = r2(+$('#es').value), ph = $('#ep').value.trim();
   const agreedDed = r2(Math.max(+$('#eded').value || 0, 0));
-  if (!n || !(s > 0)) return alert(t('req'));
+  if (!n || !(s > 0) || !Number.isFinite(s)) return alert(t('req'));
   const dup = S.emps.find(x => x.id !== sel && (x.name.toLowerCase() === n.toLowerCase() || (ph && x.phone && x.phone.replace(/\D/g, '') === ph.replace(/\D/g, ''))));
   if (dup) return alert(t('dup_emp'));
 
   const joinD = $('#ej').value || td();
   const exitD = $('#ex').value || '';
   const active = $('#ea').value == '1';
+  if(joinDInvalid(joinD,exitD)) return alert('Please check joining and exit dates.');
 
   if (sel == 'new') {
-    S.emps.push({ id: uid(), name: n, phone: ph, join: joinD, exit: exitD, salary: s, active, ded: agreedDed, salHist: [{ d: joinD, s }] });
+    S.emps.push({ id: uid(), name: n, phone: ph, join: joinD, exit: exitD, salary: s, active, ded: agreedDed,
+      salHist: [{ d: joinD, s }], dedHist: [{ d: joinD, a: agreedDed }] });
   } else {
     const emp = S.emps.find(x => x.id == sel);
     const effDate = ($('#ese') && $('#ese').value) ? $('#ese').value : td();
@@ -758,6 +752,8 @@ function saveE() {
     }
     if (agreedDed !== (emp.ded || 0)) {
       S.led.push({ id: uid(), emp: emp.id, d: td(), k: 'dch', a: 0, n: N(emp.ded || 0) + ' → ' + N(agreedDed) });
+      emp.dedHist = emp.dedHist || [{ d: emp.join, a: +emp.ded || 0 }];
+      emp.dedHist.push({ d: td(), a: agreedDed });
     }
     Object.assign(emp, { name: n, phone: ph, join: joinD, exit: exitD, salary: s, active, ded: agreedDed });
   }
@@ -876,11 +872,12 @@ function savePay() {
   const dVal = $('#pd').value || td(), moVal = $('#pm').value || ym;
   let mode = $('#pmo').value;
   if (role === 'staff' && ty === 'adv') mode = 'cash';
-  if (!e || !(a > 0)) return alert(t('req'));
+  if (!e || !(a > 0) || !Number.isFinite(a) || a > 10000000 || !/^\d{4}-\d{2}-\d{2}$/.test(dVal) || !/^\d{4}-\d{2}$/.test(moVal)) return alert(t('req'));
   if (role === 'staff' && (!canEdit(dVal) || S.fin[moVal])) return alert(t('locked'));
 
   if (editPayId && role === 'admin') {
     const p = S.pays.find(x => x.id === editPayId);
+    if(p && (S.fin[p.mo] || S.fin[p.d.slice(0,7)] || S.fin[moVal])) return alert(t('locked'));
     if (p) {
       const oldSummary = `${p.a} (${p.ty})`;
       Object.assign(p, { emp: e, d: dVal, a, mode, ty, mo: moVal, n: $('#pn').value });
@@ -893,8 +890,7 @@ function savePay() {
           S.led.push({ id: uid(), emp: e, d: dVal, k: 'adv', a, n: $('#pn').value || t('ty_adv'), ref: p.id });
         }
       } else if (ledItem) {
-        ledItem.rv = 1;
-        S.led.push({ id: uid(), emp: p.emp, d: td(), k: 'rev', a: -ledItem.a, ref: ledItem.id, n: 'Reclassified from advance' });
+        S.led.push({ id: uid(), emp: ledItem.emp, d: td(), k: 'rev', a: -ledItem.a, ref: ledItem.id, n: 'Reclassified from advance' });
       }
       lg(`edit_pay ${oldSummary} -> ${a} (${ty})`);
     }
@@ -911,7 +907,6 @@ function savePay() {
   }
 
   save();
-  alert(t('saved'));
   if (v === 'pay' && sel) {
     ov = 'emp_pay';
   } else {
@@ -929,7 +924,7 @@ function vPm() {
 
 function slipH(e, m) {
   const c = calc(e, m);
-  const R = [['salary', M(e.salary)], ['rate', M(c.rate)], ['days', N(c.wk)], ['abs_days', N(c.absDays)], ['paidSun', N(c.sn)], ['sunWork', N(c.xs)], ['gross', M(c.gross)], ['bonus', M(c.cp)], ['ded', M(-c.ded)], ['paid', M(-c.paid)]];
+  const R = [['salary_basis', M(salOnDate(e,m+'-'+pad(new Date(+m.slice(0,4),+m.slice(5,7),0).getDate())))], ['rate', M(c.rate)], ['days', N(c.wk)], ['abs_days', N(c.absDays)], ['paidSun', N(c.sn)], ['sunWork', N(c.xs)], ['gross', M(c.gross)], ['bonus', M(c.cp)], ['ded', M(-c.ded)], ['paid', M(-c.paid)]];
   return `<h2>${t('payslip')} · ${MY(m)}</h2><p><b>${esc(e.name)}</b> ${esc(e.phone)}</p><div class=card>${R.map(([k, x]) => `<div class=kv><span>${t(k)}</span><span>${x}</span></div>`).join('')}<div class=kv style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px"><b>${t('net')}</b><b style="font-size:18px">${M(c.net)}</b></div></div>`;
 }
 
@@ -946,8 +941,22 @@ function setH() {
     `<button class="b s" onclick="resetServerUrl()">${t('change_url')}</button><button class="b s" onclick="logout()">${t('logout')}</button><button class="b s" onclick="ov=null;render()">${t('close')}</button>`;
 }
 
-function copyBk() { const j = JSON.stringify(S), b = $('#bk'); b.value = j; b.select(); try { navigator.clipboard.writeText(j); } catch (e) {} alert(t('copied')); }
-function restore() { try { const o = JSON.parse($('#bk').value); if (!o.emps) throw 0; S = norm(o); save(); alert(t('restored')); render(); } catch (e) { alert(t('req')); } }
+async function copyBk(){
+  const j=JSON.stringify(S),b=$('#bk');b.value=j;b.select();
+  try{if(navigator.clipboard&&navigator.clipboard.writeText) await navigator.clipboard.writeText(j);
+  else if(!document.execCommand('copy')) throw 0;alert(t('copied'));}
+  catch(e){alert('Backup is shown in the text area. Select and copy it manually.');}
+}
+async function restore(){
+  try{
+    const o=JSON.parse($('#bk').value);
+    if(!o||!Array.isArray(o.emps)||!Array.isArray(o.pays)||!Array.isArray(o.led)||!o.att||!o.fin) throw 0;
+    if(!confirm('This replaces the complete payroll database with the pasted backup. Continue?')) return;
+    const r=await api('restore',cred.role,cred.pin,JSON.stringify(o));
+    if(!r||!r.ok) throw 0;
+    S=norm(r.state);ver=r.ver;PA={};PP=[];dirty=0;alert(t('restored'));render();
+  }catch(e){alert('Restore failed. Check backup format and administrator access.');}
+}
 function saveServerUrl() { const u = $('#srv_url').value.trim(); if (!u || !u.startsWith('http')) return alert(t('req')); API_URL = u; try { localStorage.setItem('pl_api_url', u); } catch (e) {} render(); }
 function resetServerUrl() { API_URL = ''; try { localStorage.removeItem('pl_api_url'); } catch (e) {} logout(); }
 
@@ -955,7 +964,8 @@ function resetServerUrl() { API_URL = ''; try { localStorage.removeItem('pl_api_
 let cf = td().slice(0, 8) + '01', ct = td();
 function cbRows() {
   const nm = id => (S.emps.find(e => e.id == id) || {}).name || '', R = [], used = new Set();
-  S.pays.filter(p => !p.rv).forEach(p => R.push({ d: p.d, k: t('ty_' + p.ty), e: nm(p.emp), m: p.mode || '', o: p.a, i: 0, n: p.n, by: p.by }));
+  S.pays.forEach(p => R.push({ d: p.d, k: t('ty_' + p.ty) + (p.rv ? ' · Reversed in payroll (cash movement retained)' : ''),
+    e: nm(p.emp), m: p.mode || '', o: p.a, i: 0, n: p.n, by: p.by }));
   S.led.forEach(x => {
     if (x.k != 'adv' || x.ref) return;
     R.push({ d: x.d, k: t('k_adv'), e: nm(x.emp), m: '', o: x.a, i: 0, n: x.n, by: '' });
@@ -1070,6 +1080,10 @@ async function doLogin() {
 }
 const go = k => { v = k; sel = null; editPayId = null; ov = null; render(); };
 function render() {
+  const active = document.activeElement;
+  const activeId = active && active.id;
+  let cursor = null;
+  try { if (active && typeof active.selectionStart === 'number') cursor = active.selectionStart; } catch(e) {}
   document.documentElement.lang = L;
   let h;
   const isHostedOnGas = (typeof google !== 'undefined' && google.script && google.script.run);
@@ -1088,6 +1102,13 @@ function render() {
     }
   }
   $('#app').innerHTML = h;
+  if (activeId) {
+    const next = document.getElementById(activeId);
+    if (next) {
+      next.focus();
+      try { if (cursor !== null && next.setSelectionRange) next.setSelectionRange(cursor,cursor); } catch(e) {}
+    }
+  }
 }
 load();
 render();
